@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="56" height="56" viewBox="0 0 56 56">
+    <defs>
+        <circle id="a" cx="28" cy="28" r="28"/>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <mask id="b" fill="#fff">
+            <use xlink:href="#a"/>
+        </mask>
+        <use fill="#F2F2F2" xlink:href="#a"/>
+        <path fill="#B6B6B6" stroke="#B6B6B6" stroke-width=".6" d="M39.642 18.036V18H17.345v.036A1.457 1.457 0 0 0 16 19.32V33.586c0 .274.073.505.196.713.281.483.697.727 1.272.727h8.048v1.976h-1.53a.655.655 0 1 0 0 1.31h9.015c.38 0 .685-.287.685-.655 0-.368-.306-.655-.685-.655h-1.529v-1.976h8.048c.575 0 .994-.244 1.272-.727a1.41 1.41 0 0 0 .208-.713V19.32a1.492 1.492 0 0 0-1.358-1.284zm0 1.404v14.146c0 .083-.036.119-.122.119H17.468c-.086 0-.123-.036-.123-.12V19.32h22.297v.12z" mask="url(#b)"/>
+    </g>
+</svg>

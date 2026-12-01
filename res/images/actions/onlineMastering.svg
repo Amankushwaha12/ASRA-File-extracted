@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 25">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #808080;
+      }
+    </style>
+  </defs>
+  <rect class="cls-1" x="32.81" y="22.28" width="7.19" height="2.7"/>
+  <rect class="cls-1" x="32.81" y="18.57" width="7.19" height="2.7"/>
+  <rect class="cls-1" x="32.81" y="14.86" width="7.19" height="2.7"/>
+  <rect class="cls-1" x="32.81" y="11.15" width="7.19" height="2.7"/>
+  <rect class="cls-1" x="24.61" y="22.28" width="7.19" height="2.7"/>
+  <rect class="cls-1" x="24.61" y="18.57" width="7.19" height="2.7"/>
+  <rect class="cls-1" x="24.61" y="14.86" width="7.19" height="2.7"/>
+  <rect class="cls-1" x="24.61" y="11.15" width="7.19" height="2.7"/>
+  <rect class="cls-1" x="16.41" y="22.28" width="7.19" height="2.7"/>
+  <rect class="cls-1" x="16.41" y="18.57" width="7.19" height="2.7"/>
+  <rect class="cls-1" x="16.41" y="14.86" width="7.19" height="2.7"/>
+  <rect class="cls-1" x="16.41" y="11.15" width="7.19" height="2.7"/>
+  <rect class="cls-1" x="8.2" y="22.28" width="7.19" height="2.7"/>
+  <rect class="cls-1" x="8.2" y="18.57" width="7.19" height="2.7"/>
+  <rect class="cls-1" x="8.2" y="14.86" width="7.19" height="2.7"/>
+  <rect class="cls-1" x="8.2" y="11.15" width="7.19" height="2.7"/>
+  <rect class="cls-1" x="0" y="22.28" width="7.19" height="2.7"/>
+  <rect class="cls-1" x="0" y="18.57" width="7.19" height="2.7"/>
+  <rect class="cls-1" x="0" y="14.86" width="7.19" height="2.7"/>
+  <rect class="cls-1" x="0" y="11.15" width="7.19" height="2.7"/>
+  <path class="cls-1" d="M31.17,4.49v1.18h-5.67v-1.18h5.67M31.92,3.73h-7.19v2.7h7.19v-2.7h0Z"/>
+  <path class="cls-1" d="M39.24,4.49v1.18h-5.67v-1.18h5.67M40,3.73h-7.19v2.7h7.19v-2.7h0Z"/>
+  <path class="cls-1" d="M30.91,8.46v.67h-5.16v-.67h5.16M31.92,7.44h-7.19v2.7h7.19v-2.7h0Z"/>
+  <path class="cls-1" d="M22.66,8.46v.67h-5.16v-.67h5.16M23.67,7.44h-7.19v2.7h7.19v-2.7h0Z"/>
+  <path class="cls-1" d="M14.4,8.46v.67h-5.16v-.67h5.16M15.41,7.44h-7.19v2.7h7.19v-2.7h0Z"/>
+  <path class="cls-1" d="M6.18,8.46v.67H1.01v-.67h5.16M7.19,7.44H0v2.7h7.19v-2.7h0Z"/>
+  <path class="cls-1" d="M38.99,8.46v.67h-5.16v-.67h5.16M40,7.44h-7.19v2.7h7.19v-2.7h0Z"/>
+  <path class="cls-1" d="M22.84,4.49v1.18h-5.67v-1.18h5.67M23.59,3.73h-7.19v2.7h7.19v-2.7h0Z"/>
+  <path class="cls-1" d="M31.42.53v1.68h-6.18V.53h6.18M31.92.03h-7.19v2.7h7.19V.03h0Z"/>
+  <path class="cls-1" d="M39.49.53v1.68h-6.18V.53h6.18M40,.03h-7.19v2.7h7.19V.03h0Z"/>
+  <path class="cls-1" d="M23.09.53v1.68h-6.18V.53h6.18M23.59.03h-7.19v2.7h7.19V.03h0Z"/>
+  <path class="cls-1" d="M6.68.53v1.68H.51V.53h6.18M7.19.03H0v2.7h7.19V.03h0Z"/>
+  <path class="cls-1" d="M14.65,4.49v1.18h-5.67v-1.18h5.67M15.41,3.73h-7.19v2.7h7.19v-2.7h0Z"/>
+  <path class="cls-1" d="M6.43,4.49v1.18H.76v-1.18h5.67M7.19,3.73H0v2.7h7.19v-2.7h0Z"/>
+</svg>
