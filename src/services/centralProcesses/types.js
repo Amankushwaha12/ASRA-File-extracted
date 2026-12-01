@@ -1,0 +1,44 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.eCentralProcessSource = exports.eValidationStatus = exports.eProcessWeight = void 0;
+var eProcessWeight;
+(function (eProcessWeight) {
+    eProcessWeight[eProcessWeight["tiny"] = 0.02] = "tiny";
+    eProcessWeight[eProcessWeight["light"] = 0.35] = "light";
+    eProcessWeight[eProcessWeight["medium"] = 0.5] = "medium";
+    eProcessWeight[eProcessWeight["heavy"] = 0.95] = "heavy";
+})(eProcessWeight || (exports.eProcessWeight = eProcessWeight = {}));
+var eValidationStatus;
+(function (eValidationStatus) {
+    eValidationStatus[eValidationStatus["success"] = 0] = "success";
+    eValidationStatus[eValidationStatus["actionRequired"] = 1] = "actionRequired";
+    eValidationStatus[eValidationStatus["failed"] = 2] = "failed";
+    eValidationStatus[eValidationStatus["aborted"] = 3] = "aborted";
+})(eValidationStatus || (exports.eValidationStatus = eValidationStatus = {}));
+var eCentralProcessSource;
+(function (eCentralProcessSource) {
+    eCentralProcessSource[eCentralProcessSource["installOrUpdateWle"] = 0] = "installOrUpdateWle";
+    eCentralProcessSource[eCentralProcessSource["installFromOnline"] = 1] = "installFromOnline";
+    eCentralProcessSource[eCentralProcessSource["installAndActivate"] = 2] = "installAndActivate";
+    eCentralProcessSource[eCentralProcessSource["createInstaller"] = 3] = "createInstaller";
+    eCentralProcessSource[eCentralProcessSource["installFromPath"] = 4] = "installFromPath";
+    eCentralProcessSource[eCentralProcessSource["uninstall"] = 5] = "uninstall";
+    eCentralProcessSource[eCentralProcessSource["repair"] = 6] = "repair";
+    eCentralProcessSource[eCentralProcessSource["manageLicenses"] = 7] = "manageLicenses";
+    eCentralProcessSource[eCentralProcessSource["recoverLicenses"] = 8] = "recoverLicenses";
+    eCentralProcessSource[eCentralProcessSource["refresh"] = 9] = "refresh";
+    eCentralProcessSource[eCentralProcessSource["clearCache"] = 10] = "clearCache";
+    eCentralProcessSource[eCentralProcessSource["restoreSession"] = 11] = "restoreSession";
+    eCentralProcessSource[eCentralProcessSource["versionOrganizer"] = 12] = "versionOrganizer";
+    eCentralProcessSource[eCentralProcessSource["permissionFixer"] = 13] = "permissionFixer";
+    eCentralProcessSource[eCentralProcessSource["completeCleanup"] = 14] = "completeCleanup";
+    eCentralProcessSource[eCentralProcessSource["compressLogsFolder"] = 15] = "compressLogsFolder";
+    eCentralProcessSource[eCentralProcessSource["validation"] = 16] = "validation";
+    eCentralProcessSource[eCentralProcessSource["updatedDataFiles"] = 17] = "updatedDataFiles";
+    eCentralProcessSource[eCentralProcessSource["customUrlInstallRequest"] = 18] = "customUrlInstallRequest";
+    eCentralProcessSource[eCentralProcessSource["stabilityReport"] = 19] = "stabilityReport";
+    eCentralProcessSource[eCentralProcessSource["subscription"] = 20] = "subscription";
+    eCentralProcessSource[eCentralProcessSource["studioVerse"] = 21] = "studioVerse";
+    eCentralProcessSource[eCentralProcessSource["illugen"] = 22] = "illugen";
+    eCentralProcessSource[eCentralProcessSource["installNks"] = 23] = "installNks";
+})(eCentralProcessSource || (exports.eCentralProcessSource = eCentralProcessSource = {}));
