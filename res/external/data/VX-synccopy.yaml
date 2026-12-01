@@ -1,0 +1,5 @@
+--- !define
+
+__include__:
+    - VX.yaml
+    - VX-online-common.yaml
