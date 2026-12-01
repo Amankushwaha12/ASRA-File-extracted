@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="12px" height="12px" viewBox="0 0 12 12" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 49.3 (51167) - http://www.bohemiancoding.com/sketch -->
+    <title>rename-disable</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Assets" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Assets-_karin" transform="translate(-687.000000, -113.000000)" fill="#D3D3D3">
+            <g id="rename-disable" transform="translate(692.717514, 119.717514) rotate(45.000000) translate(-692.717514, -119.717514) translate(691.217514, 111.717514)">
+                <g id="Group-11" transform="translate(0.000000, 0.000000)">
+                    <path d="M1,5.68434189e-14 L2,5.68434189e-14 C2.55228475,5.67419658e-14 3,0.44771525 3,1 L3,12 L0,12 L0,1 C-6.76353751e-17,0.44771525 0.44771525,5.69448719e-14 1,5.68434189e-14 Z" id="Rectangle"></path>
+                    <path d="M1.67245697,12.8487473 L3,15.1091481 L0,15.1091481 L1.32754303,12.8487473 C1.38348103,12.7535019 1.50603936,12.721637 1.60128471,12.777575 C1.63068823,12.7948438 1.65518816,12.8193438 1.67245697,12.8487473 Z" id="Triangle-2" transform="translate(1.500000, 13.929574) scale(1, -1) translate(-1.500000, -13.929574) "></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
