@@ -1,0 +1,52 @@
+{
+  "name": "central",
+  "private": true,
+  "author": "Waves Audio Ltd",
+  "version": "17.1.8",
+  "license": "SEE LICENSE IN license.html",
+  "description": "Waves Central",
+  "productName": "Waves Central",
+  "main": "src/main.js",
+  "protocols": {
+    "name": "Waves Central URL",
+    "schemes": [
+      "waves-central"
+    ]
+  },
+  "dependencies": {
+    "@braze/web-sdk": "^6.10.2",
+    "@react-hooks-library/core": "^0.6.0",
+    "@reactour/tour": "^3.4.0",
+    "archiver": "^5.3.1",
+    "bind-decorator": "^1.0.11",
+    "calendar-link": "^2.6.0",
+    "chalk": "^4.1.2",
+    "chokidar": "^3.5.3",
+    "classnames": "^2.3.2",
+    "deepmerge": "^4.3.1",
+    "electron-store": "^8.2.0",
+    "electron-updater": "^6.1.1",
+    "extract-zip": "^2.0.1",
+    "fast-xml-parser": "^4.2.5",
+    "font-list": "^1.5.1",
+    "glob": "^10.3.3",
+    "he": "^1.2.0",
+    "js-yaml": "^4.1.0",
+    "jsonfile": "^6.1.0",
+    "keycode": "^2.2.1",
+    "lodash": "^4.17.21",
+    "minimatch": "^10.0.3",
+    "mkpath": "^1.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-perfect-scrollbar": "^1.5.8",
+    "semver": "^7.5.4",
+    "sudo-prompt": "^9.2.1",
+    "systeminformation": "^5.21.15"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "verbose": false,
+    "testEnvironment": "node"
+  }
+}
