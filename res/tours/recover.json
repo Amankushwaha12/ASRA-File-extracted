@@ -1,0 +1,206 @@
+{
+  "condition": ["hasDisconnected", "loggedIn"],
+  "view": {
+    "main": "licenses"
+  },
+  "styles": [
+    {
+      "name": "noHighlight",
+      "areas": {
+        "maskArea": {
+          "width": 0
+        }
+      }
+    },
+    {
+      "name": "navigationBarItem",
+      "areas": {
+        "highlightedArea": {
+          "width": 80,
+          "fill": "white",
+          "display": "unset",
+          "pointerEvents": "unset"
+        },
+        "maskArea": {
+          "width": 80
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "view": {
+        "main": "licenses",
+        "group": "disconnected"
+      },
+      "selector": "*[data-tour-id=licenses] button[data-tour-id=tourButton]",
+      "content": "Follow the steps in this tutorial to recover your licenses from an inaccessible device.",
+      "options": {
+        "searchPhrase": ""
+      },
+      "action":{
+        "type":"click",
+        "target": "*[data-tour-id=licenses] .tabs button[aria-label='Disconnected Devices']"
+      }
+    },
+    {
+        "selector": "*[data-tour-id=licenses]",
+        "content": "The option to recover a license is available only once a year, per license. We suggest you use this option only when the licenses are activated on a device that is broken, stolen, or otherwise unavailable.",
+        "styles": [ "noHighlight" ]
+    },
+    {
+      "selector":"*[data-tour-id=licenses] .footer [class='content recoverNotice']",
+      "content": "We recommend you refer to this Support page before proceeding – you may be able to regain access to your licenses without recovering them.",
+      "skipTransition": true,
+      "transitionDuration": 400,
+      "position": {
+        "matchElementPosition": true,
+        "type": "top"
+      },
+      "action":{
+        "type": "click",
+        "target": "*[data-tour-id=licenses] .footer .learn",
+        "condition": {
+          "type": "absence",
+          "selector": ".footer.expanded"
+        }
+      },
+      "actionAfter":{
+        "type": "click",
+        "target": "*[data-tour-id=licenses] .footer .learn",
+        "condition": {
+          "type": "presence",
+          "selector": ".footer.expanded"
+        }
+      },
+      "options": {
+
+        "stepInteraction": true
+      }
+    },
+    {
+      "selector":"*[data-tour-id=licenses] .tabs button[aria-label='Disconnected Devices']",
+      "content":"To recover a license, start on the Disconnected Devices tab.",
+      "skipTransition": true,
+      "options": {
+        
+        "stepInteraction": true
+      }
+    },
+    {
+      "selector":"*[data-tour-id=licenses] .scrollbar-container .device .roundedCheckbox div",
+      "content": "Click on this checkbox to select all the licenses activated on a specific device.",
+      "options": {
+        "stepInteraction": true,
+        "optimizeDrawer": true
+      },
+      "skipTransition": true,
+      "action": [
+        {
+          "type": "scrollToTop",
+          "target": ".licensesView > .scrollbar-container"
+        },
+        {
+          "type": "click",
+          "target": ".devicesList li:not([hidden]) .container:not(.expanded) .device",
+          "applyToAll": true
+        }
+      ]
+    }, 
+   {
+      "selector":"*[data-tour-id=licenses] .scrollbar-container",
+      "content": "Or, you can select specific licenses to recover out of this list. \n \n Please <b>select at least one license</b> now to continue.",
+      "emphasized": true,
+      "options": {
+        "matchElementPosition": true,
+        "stepInteraction": true,
+        "optimizeDrawer": true
+      },
+      "continueIf": "*[data-tour-id=licenses] .devicesDrawer",
+      "continueIfMessage": "Select a license to continue",
+      "spanContinueIf": "drawerAction"
+    },
+    {
+      "selector": "*[data-tour-id=licenses] .drawer .licenses",
+      "content": "Review the licenses you have selected to recover and make sure they are all there.",
+      "mutationObservables": [ "ul[role='table']" ],
+      "options": {
+        "matchElementPosition": true,
+        "stepInteraction": true,
+        "optimizeDrawer": "timeout"
+      },
+      "skipTransition": true,
+      "transitionDuration": 50,
+      "action": [{
+        "type": "click",
+        "target": "*[data-tour-id=licenses] .drawer .targetList button[tabindex='0']",
+        "condition": {
+          "type": "presence",
+          "selector": "*[data-tour-id=licenses] .drawer .targetList .targetDeviceList"
+        }
+      },
+      {
+        "type": "scrollIntoView",
+        "target": "*[data-tour-id=licenses] .drawer .assistanceMessage"
+      }]
+    },
+    {
+      "selector": "*[data-tour-id=licenses] .drawer .targetList",
+      "content": "Select where to recover the license: by default, the licenses will not be activated. \n You can choose to recover and activate them on your computer or USB flash drive, if one is connected.",
+      "resizeObservables": [ ".assistanceMessage", ".notice:nth-of-type(1)", ".notice:nth-of-type(2)", ".notice:nth-of-type(3)", ".notice:nth-of-type(4)", ".targetDeviceList" ],
+      "mutationObservables": [ ".notices", "ul:has(.device)", ".targetDeviceList" ],
+      "options": {
+        "stepInteraction": true
+      },
+      "skipTransition": true,
+      
+      "action": {
+        "type": "click",
+        "target": "*[data-tour-id=licenses] .drawer .targetList button[tabindex='0']",
+        "condition": {
+          "type": "absence",
+          "selector": "*[data-tour-id=licenses] .drawer .targetList .targetDeviceList"
+        }
+      }
+    },
+    {
+      "selector":"*[data-tour-id=licenses] .drawer .scrollbar-container [class='field notices ']",
+      "content": "Please <b>read this notice carefully and acknowledge it</b> before continuing.",
+      "emphasized": true,
+      "resizeObservables": [ ".notice:nth-of-type(1)", ".notice:nth-of-type(2)", ".notice:nth-of-type(3)", ".notice:nth-of-type(4)" ],
+      "options": {
+        "stepInteraction": true
+      },
+      "condition": {
+        "type": "presence",
+        "selector": "*[data-tour-id=licenses] .drawer .scrollbar-container [class='field notices ']"
+      },
+      "continueIf": "*[data-tour-id=licenses] .drawer .scrollbar-container [class='field notices '] [class='notice warning confirmed']",
+      "continueIfMessage": "Confirm the notice to continue",
+      "spanContinueIf": "drawerAction"
+    },
+    {
+      "selector": "*[data-tour-id=licenses] .drawer .actions",
+      "content": "Now, click Recover.",
+      "options": {
+        "matchElementPosition": true,
+        "stepInteraction": true,
+        "drawerActionPhase": "userAction"
+      }
+      
+    },
+    {
+      "selector": "div.progress",
+      "content": "Tutorial: Recovering licenses...",
+      "options": {
+        "drawerActionPhase": "inProcess",
+        "position": "bottom"
+      }
+    },
+    {
+      "selector": "*[data-tour-id=licenses] button[data-tour-id=tourButton]",
+      "content": "That’s it. Your licenses have been successfully recovered. \n If you need further assistance, please check out our [https://www.waves.com/support|Support page] online for detailed instructions on various topics."
+    }
+   
+  ]
+}

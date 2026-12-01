@@ -1,0 +1,171 @@
+{
+  "condition": ["loggedIn"],
+  "view": {
+    "main": "settings"
+  },
+  "styles": [
+    {
+      "name": "navigationBarItem",
+      "areas": {
+        "highlightedArea": {
+          "width": 80,
+          "fill": "white",
+          "display": "unset",
+          "pointerEvents": "unset"
+        },
+        "maskArea": {
+          "width": 80
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "selector": "*[data-tour-id=settings] button[data-tour-id=tourButton]",
+      "content": "Follow this tutorial to roll your Waves plugins to a legacy version."
+    },  {
+      "selector": "*[data-tour-id=settings] button[data-tour-id=tourButton]",
+      "content": "Before beginning, we recommend checking what version is supported on your operating system and host version: [support/tech-specs/system-requirements#plugins|System Requirements] [support/tech-specs/supported-hosts|Supported Hosts]"
+    },
+    {
+      "selector":"*[data-tour-id=settings] .settingsForm [class='row uninstall'] .dropDownMenu",
+      "content": "Select what version of plugins you want to uninstall.",
+      "highlightedSelectors": [
+        "*[data-tour-id=settings] .settingsForm [class='row uninstall'] .dropDownMenu",
+        "*[data-tour-id=settings] .settingsForm [class='row uninstall'] .dropDownMenu .menu li",
+        "*[data-tour-id=settings] .settingsForm [class='row uninstall'] .dropDownMenu .menu li:last-child"
+      ],
+      "skipTransition": true,
+      "action":{
+        "type": "click",
+        "target": "*[data-tour-id=settings] .settingsForm [class='row uninstall'] .dropDownMenu button[aria-label='Plugins to uninstall']"
+      },
+      "options": {
+        "stepInteraction": true
+      }
+      
+    },
+    {
+      "selector":"*[data-tour-id=settings] .settingsForm [class='row uninstall'] button[class='nondescript']",
+      "content": "Now, click Uninstall.",
+      "options":{
+        "stepInteraction": true,
+        "disableAction": true
+      }
+    },
+    {
+      "selector": "*[data-tour-id=settings] .scrollbar-container",
+      "content": "Wait for the uninstallation process to complete, them press 'Okay' to continue.",
+      "position": {
+        "type": "left"
+      },
+      "options":{
+        "stepInteraction": true,
+        "disableAction": true
+      }
+    },
+    {
+      "view":{
+        "main": "products"
+      },
+      "selector":"*[data-tour-id=installProducts] .tabs button[aria-label='All products']",
+      "content":"Next - we go to the All Products tab in the Install Products page.",
+      "skipTransition": true,
+      "options": {
+        "disableAction": false,
+        "stepInteraction": true
+      },
+      "action":{
+        "type":"click",
+        "target": "*[data-tour-id=installProducts] .tabs button[aria-label='All products']"
+      }
+    },
+    {
+        "selector": "*[data-tour-id=productsFilters]",
+        "content": "Use the View menu to choose the version you wish to install. \n Make sure to deselect all other versions.",
+        "highlightedSelectors": [
+          "*[data-tour-id=productsFilters]",
+          "*[data-tour-id=productsFilters] li:last-child"
+        ],
+        "options":{
+            "stepInteraction": true,
+            "disableOptimizations": true
+        },
+        "action": {
+          "type": "click",
+          "target": "*[data-tour-id=productsFilters] *[data-tour-id=menu]"
+        },
+        "actionAfter": {
+          "type": "click",
+          "target": "*[data-tour-id=installProducts] *[data-tour-id=searchBox]"
+        }
+      },
+    {
+      "selector": "*[data-tour-id=installProducts] *[data-tour-id=searchBox]",
+      "content": "Here you can search for any particular plugin you wish to install.",
+      "options": {
+        "stepInteraction": true,
+        "disableOptimizations": true
+      },
+      "action": {
+        "type": "setValue",
+        "target": "*[data-tour-id=installProducts] *[data-tour-id=searchBox]",
+        "value": " "
+      },
+      "skipTransition": true
+    },
+    {
+      "selector":"*[data-tour-id=installProducts] .scrollbar-container",
+      "content": "You can also browse this list to find which plugins you want to install.\n Please review the list at this time, and select which plugins or bundles you want to install. \n Please make sure you're selecting the correct version.",
+      "options": {
+        "stepInteraction": true
+      },
+      "continueIf": "*[data-tour-id=installProducts] .productsDrawer"
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] .drawer .scrollbar-container",
+      "content": "Review the plugins you have selected to make sure they are all there and that they're in the correct version.",
+      "options": {
+      "stepInteraction": true
+      }
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] .drawer [class^='collapsible field']",
+      "content": "Choose where to install the samples for the instruments you’re installing.",
+      "mutationObservables": [ ".textWithAction" ],
+      "options": {
+        "stepInteraction": true
+      },
+      "condition": {
+        "type": "presence",
+        "selector": "*[data-tour-id=installProducts] .drawer [class^='collapsible field']"
+      }
+    },
+    {
+        "selector":"*[data-tour-id=installProducts] .drawer .scrollbar-container [class='field notices ']",
+        "content": "Make sure you review and <b>acknowledge the notice</b> in this section before continuing.",
+        "emphasized": true,
+        "resizeObservables": [ ".notice:nth-of-type(1)", ".notice:nth-of-type(2)", ".notice:nth-of-type(3)", ".notice:nth-of-type(4)" ],
+        "options": {
+          "stepInteraction": true
+        },
+        "condition": {
+          "type": "presence",
+          "selector": "*[data-tour-id=installProducts] .drawer .scrollbar-container [class='field notices ']"
+        }
+      },
+    {
+      "selector": "*[data-tour-id=installProducts] .drawer .actions",
+      "content": "Now, click Install.",
+      "options": {
+      "stepInteraction": true
+      }
+      
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] button[data-tour-id=tourButton]",
+      "content": "That is it! Once the installation is finished, the plugins will be installed in the version you selected. \n Please note that this process does not activate the license. To learn how to activate licenses, refer to the Activate Licenses tour. \n If you need further assistance, please check out our Support page online for detailed instructions on various topics: [support|Waves.com/Support]"
+    }
+   
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "condition": ["hasNotActivated", "loggedIn"],
+  "view": {
+    "main": "licenses"
+  },
+  "styles": [
+    {
+      "name": "navigationBarItem",
+      "areas": {
+        "highlightedArea": {
+          "width": 80,
+          "fill": "white",
+          "display": "unset",
+          "pointerEvents": "unset"
+        },
+        "maskArea": {
+          "width": 80
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "selector": "*[data-tour-id=licenses] button[data-tour-id=tourButton]",
+      "content": "Follow the steps in this tutorial to activate your licenses.",
+      "options": {
+        "searchPhrase": ""
+      }
+    },
+    {
+      "view": {
+        "main": "licenses",
+        "group": "cloud"
+      },
+      "selector":"*[data-tour-id=licenses] .tabs button[aria-label='Not Activated']",
+      "content":"To activate a license, start on the Not Activated tab.",
+      "skipTransition": true,
+      "options": {
+
+        "stepInteraction": true
+      },
+      "action":{
+        "type":"click",
+        "target": "*[data-tour-id=licenses] .tabs button[aria-label='Not Activated']"
+      }
+    },
+    {
+      "selector":"*[data-tour-id=licenses] .scrollbar-container .device .roundedCheckbox div",
+      "content": "Click this checkbox to select all the licenses available for activation at once.",
+      "options": {
+        "stepInteraction": true,
+        "optimizeDrawer": true
+      },
+      "skipTransition": true,
+      "action": [
+        {
+          "type": "scrollToTop",
+          "target": ".licensesView > .scrollbar-container"
+        },
+        {
+          "type": "click",
+          "target": ".devicesList li:not([hidden]) .container:not(.expanded) .device",
+          "applyToAll": true
+        }
+      ]
+    }, 
+   {
+      "selector":"*[data-tour-id=licenses] .scrollbar-container",
+      "content": "Or, you can select specific licenses to activate out of this list. \n \n <b>Select at least one license</b> in order to continue.",
+      "emphasized": true,
+      "options": {
+        "stepInteraction": true,
+        "matchElementPosition": true,
+        "optimizeDrawer": true
+      },
+      "continueIf": "*[data-tour-id=licenses] .devicesDrawer",
+      "continueIfMessage": "Select a license to continue",
+      "spanContinueIf": "drawerAction"
+    },
+    {
+      "selector": "*[data-tour-id=licenses] .drawer .licenses",
+      "content": "Review the licenses you’ve selected to activate and make sure they are all there.",
+      "mutationObservables": [ "ul[role='table']" ],
+      "skipTransition": true,
+      "options": {
+        "stepInteraction": true,
+        "matchElementPosition": true,
+        "optimizeDrawer": "timeout"
+      },
+      "action": {
+        "type": "scrollToTop",
+        "target": "*[data-tour-id=licenses] .drawer .scrollbar-container"
+      }
+    },
+    {
+      "selector": "*[data-tour-id=licenses] .drawer .targetList",
+      "content": "Select whether to activate the licenses to your computer or to a USB flash drive, if one is connected.",
+      "resizeObservables": [ ".notice:nth-of-type(1)", ".notice:nth-of-type(2)", ".notice:nth-of-type(3)", ".notice:nth-of-type(4)", ".targetDeviceList" ],
+      "mutationObservables": [ ".notices", "ul:has(.device)", ".targetDeviceList" ],
+      "options": {
+        "stepInteraction": true
+      },
+      "skipTransition": true,
+      
+      "action": {
+        "type": "click",
+        "target": "*[data-tour-id=licenses] .drawer .targetList button[tabindex='0']",
+        "condition": {
+          "type": "absence",
+          "selector": "*[data-tour-id=licenses] .drawer .targetList .targetDeviceList"
+        }
+      }
+    },
+    {
+      "selector":"*[data-tour-id=licenses] .drawer .scrollbar-container [class='field notices ']",
+      "content": "Make sure you review and <b>acknowledge the notice</b> in this section before continuing.",
+      "emphasized": true,
+      "resizeObservables": [ ".notice:nth-of-type(1)", ".notice:nth-of-type(2)", ".notice:nth-of-type(3)", ".notice:nth-of-type(4)" ],
+      "options": {
+        "stepInteraction": true
+      },
+      "condition": {
+        "type": "presence",
+        "selector": "*[data-tour-id=licenses] .drawer .scrollbar-container [class='field notices ']"
+      },
+      "continueIf": "*[data-tour-id=licenses]:not(:has(.notice:not(.confirmed)))",
+      "continueIfMessage": "Confirm all notices to continue",
+      "spanContinueIf": "drawerAction"
+    },
+    {
+      "selector": "*[data-tour-id=licenses] .drawer .actions",
+      "content": "Now, click Activate.",
+      "options": {
+        "stepInteraction": true,
+        "matchElementPosition": true,
+        "drawerActionPhase": "userAction"
+      }
+      
+    },
+    {
+      "selector": "div.progress",
+      "content": "Tutorial: Activating licenses...",
+      "options": {
+        "drawerActionPhase": "inProcess",
+        "position": "bottom"
+      }
+    },
+    {
+      "selector": "*[data-tour-id=licenses] button[data-tour-id=tourButton]",
+      "content": "That's it! The licenses you selected are now activated. \n Please note that the plugin software needs to be installed for the plugins to work. \n If you need further assistance, please check out our [https://www.waves.com/support|Support page] online for detailed instructions on various topics."
+    }
+   
+  ]
+}

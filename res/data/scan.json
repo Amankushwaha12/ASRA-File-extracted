@@ -1,0 +1,37 @@
+{
+  "win32": {
+    "wavesPluginsPath": "C:\\Program Files\\Waves\\Plug-Ins V11",
+    "pluginSearchPattern": "*.bundle",
+    "pluginExt": ".bundle",
+    "innerProcesses": {
+      "win32": "Contents\\Win32\\*.dll",
+      "win64": "Contents\\Win64\\*.dll"
+    },
+    "samplesSearchPattern": "C:\\Program Files (x86)\\Waves\\Data\\Instrument Data\\Waves Sample Libraries\\*",
+    "pluginInfoFile": "info.xml",
+    "pluginInfoVersionPattern": "<PluginExternalVersion>[^0-9]*(\\d+\\.\\d+\\.\\d+\\.\\d+).*</PluginExternalVersion>"
+  },
+  "win64": {
+    "wavesPluginsPath": "C:\\Program Files (x86)\\Waves\\Plug-Ins V11",
+    "pluginSearchPattern": "*.bundle",
+    "pluginExt": ".bundle",
+    "innerProcesses": {
+      "win32": "Contents\\Win32\\*.dll",
+      "win64": "Contents\\Win64\\*.dll"
+    },
+    "samplesSearchPattern": "C:\\Program Files (x86)\\Waves\\Data\\Instrument Data\\Waves Sample Libraries\\*",
+    "pluginInfoFile": "info.xml",
+    "pluginInfoVersionPattern": "<PluginExternalVersion>[^0-9]*(\\d+\\.\\d+\\.\\d+\\.\\d+).*</PluginExternalVersion>"
+  },
+  "mac": {
+    "wavesPluginsPath": "/Applications/Waves/Plug-Ins V11",
+    "pluginSearchPattern": "*.bundle",
+    "pluginExt": ".bundle",
+    "innerProcesses": {
+      "mac": "Contents/MacOS/*.dylib"
+    },
+    "samplesSearchPattern": "/Applications/Waves/Data/Instrument Data/Waves Sample Libraries/*",
+    "pluginInfoFile": "Info.plist",
+    "pluginInfoVersionPattern": "CFBundleGetInfoString.*[^][^0-9]+(\\d+\\.\\d+\\.\\d+\\.\\d+)"
+  }
+}

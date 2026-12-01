@@ -1,0 +1,172 @@
+{
+  "condition": ["loggedIn"],
+  "view": {
+    "main": "products"
+  },
+  "styles": [
+    {
+      "name": "productTypeFilterStyle",
+      "areas": {
+        "maskArea": {
+          "height": "233px"
+        },
+        "highlightedArea": {
+          "height": "233px"
+        }
+      }
+    },
+    {
+      "name": "footerStyle",
+      "areas": {
+        "maskArea": {
+          "transform": "scaleY(0.8)",
+          "transformOrigin": "bottom"
+        },
+        "highlightedArea": {
+          "transform": "scaleY(0.8)",
+          "transformOrigin": "bottom"
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "selector": "*[data-tour-id=installProducts] button[data-tour-id=tourButton]",
+      "content": "Follow this tour to learn more about the Install Products page."
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] .scrollbar-container",
+      "content": "Use this page to install any Waves software products including plugins, applications, and drivers.",
+      "options": {
+        "matchElementPosition": true
+      }
+    },
+    {
+      "selector":"*[data-tour-id=installProducts] .tabs .selectionList",
+      "content":"Use these tabs to navigate."
+    },
+    {
+      "selector":"*[data-tour-id=installProducts] .tabs button[aria-label='My Products']",
+      "content":"The My Products tab lists all the products that are registered to your account.",
+      "action":{
+        "type":"click",
+        "target":"*[data-tour-id=installProducts] .tabs button[aria-label='My Products']"
+      }
+    },
+    {
+      "selector":"*[data-tour-id=installProducts] .tabs button[aria-label='Plugin Subscriptions']",
+      "content":"The Plugin Subscriptions tab shows the Waves Creative Access plugin subscription options. This allows you to install all Waves plugins in one click.",
+      "action":{
+        "type":"click",
+        "target":"*[data-tour-id=installProducts] .tabs button[aria-label='Plugin Subscriptions']"
+      }
+    },
+    {
+      "selector":"*[data-tour-id=installProducts] .tabs button[aria-label='All products']",
+      "content":"The All Products tab lists all Waves products, even if you do not own a license for them. The list of products includes all plugins (including legacy versions), applications and drivers.",
+      "action":{
+        "type":"click",
+        "target":"*[data-tour-id=installProducts] .tabs button[aria-label='All products']"
+      }
+    },
+    {
+      "selector": "*[data-tour-id=productsFilters]",
+      "content": "Use the View menu to choose which versions are listed.",
+      "styles": [ "productTypeFilterStyle" ],
+      "highlightedSelectors": [
+        "*[data-tour-id=productsFilters] .openCloseToggle",
+        "*[data-tour-id=productsFilters] li:nth-child(7)"
+      ],
+      "options": {
+        "noMaskBorders": true,
+        "disableOptimizations": true
+      },
+      "action": {
+        "type": "click",
+        "target": "*[data-tour-id=productsFilters] *[data-tour-id=menu]",
+        "condition": {
+          "type": "absence",
+          "selector": ".productsFilters > .open"
+        }
+      },
+      "actionAfter": {
+        "type": "click",
+        "target": "*[data-tour-id=productsFilters] *[data-tour-id=menu]",
+        "condition": {
+          "type": "presence",
+          "selector": ".productsFilters > .open"
+        },
+        "delay": 200
+      }
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] *[data-tour-id=searchBox]",
+      "content": "Use the search bar to search for a particular plugin or product.",
+      "options": {
+        "disableOptimizations": true,
+        "searchPhrase": ""
+      },
+      "action": {
+        "type": "focus",
+        "target": "*[data-tour-id=installProducts] *[data-tour-id=searchBox]"
+      },
+      "actionAfter": {
+        "type": "blur",
+        "target": "*[data-tour-id=installProducts] *[data-tour-id=searchBox]"
+      }
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] *[data-tour-id=productListHeader]",
+      "content": "Click on the relevant header to sort the list by name, license location, and activation or installation status.",
+      "options": {
+        "optimizeDrawer": true
+      }
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] .drawer",
+      "content": "Any time you select a product, the Summary section will open.",
+      "options": {
+        "matchElementPosition": true,
+        "optimizeDrawer": true
+      },
+      "action": {
+        "type": "click",
+        "target": "ul.productsList li .roundedCheckbox div",
+        "condition": {
+          "type": "absence",
+          "selector": ".drawer.productsDrawer"
+        }
+      }
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] .drawer",
+      "content": "In this section, you can review which products will be installed, as well as licenses and samples status.",
+      "options": {
+        "matchElementPosition": true
+      },
+      "action": {
+        "type": "click",
+        "target": "ul.productsList li .roundedCheckbox div",
+        "condition": {
+          "type": "absence",
+          "selector": ".drawer.productsDrawer"
+        }
+      }
+    },
+    {
+      "selector":"*[data-tour-id=installProducts] .footer",
+      "content": "Links to offline installers of legacy versions and sample libraries are listed here.",
+      "options": {
+        "matchElementPosition": true
+      },
+      "styles": [ "footerStyle" ],
+      "position": {
+        "type": "top"
+      }
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] button[data-tour-id=tourButton]",
+      "content": "That's it for this tour.\n If you need further assistance, please check out our Support page online for detailed instructions on various topics: [https://www.waves.com/support|Waves.com/Support]"
+    }
+  ]
+}

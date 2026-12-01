@@ -1,0 +1,82 @@
+{
+  "condition": ["loggedIn", "hasInstalled"],
+  "view": {
+    "main": "settings"
+  },
+ "styles": [
+    {
+      "name": "navigationBarItem",
+      "areas": {
+        "highlightedArea": {
+          "width": 80,
+          "fill": "white",
+          "display": "unset",
+          "pointerEvents": "unset"
+        },
+        "maskArea": {
+          "width": 80
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "selector": "*[data-tour-id=settings] button[data-tour-id=tourButton]",
+      "content": "Follow the steps in this tutorial to uninstall Waves products."
+    },
+    {
+      "selector":"*[data-tour-id=settings] .settingsForm [class='row uninstall'] .dropDownMenu",
+      "content": "<b>Select</b> which version of plugins you want to uninstall, and whether you want to uninstall SoundGrid applications and drivers.",
+      "emphasized": true,
+      "highlightedSelectors": [
+        "*[data-tour-id=settings] .settingsForm [class='row uninstall'] .dropDownMenu",
+        "*[data-tour-id=settings] .settingsForm [class='row uninstall'] .dropDownMenu .menu li",
+        "*[data-tour-id=settings] .settingsForm [class='row uninstall'] .dropDownMenu .menu li:last-child"
+      ],
+      "skipTransition": true,
+      "action":{
+        "type": "click",
+        "target": "*[data-tour-id=settings] .settingsForm [class='row uninstall'] .dropDownMenu button[aria-label='Plugins to uninstall']",
+        "condition": {
+          "type": "absence",
+          "selector": "*[data-tour-id=settings] .settingsForm [class='row uninstall'] .dropDownMenu.open"
+        }
+      },
+      "actionAfter":{
+        "type": "click",
+        "target": "*[data-tour-id=settings] .settingsForm [class='row uninstall'] .dropDownMenu button[aria-label='Plugins to uninstall']",
+        "condition": {
+          "type": "presence",
+          "selector": "*[data-tour-id=settings] .settingsForm [class='row uninstall'] .dropDownMenu.open"
+        }
+      },
+      "options": {
+        "noMaskBorders": true,
+        "stepInteraction": true
+      },
+      "continueIf": "*[data-tour-id=settings] .settingsForm [class='row uninstall'] [class^='dropDownMenu  selected']",
+      "continueIfMessage": "Select a version of plugins or type of software to continue",
+      "spanContinueIf": "drawerAction"
+    },
+    {
+      "selector":"*[data-tour-id=settings] .settingsForm [class='row uninstall'] button[class='nondescript']",
+      "content": "Now, click Uninstall.",
+      "options": {
+        "drawerActionPhase": "userAction"
+      }
+    },
+    {
+      "selector": "div.progress",
+      "content": "Tutorial: Uninstalling...",
+      "options": {
+        "drawerActionPhase": "inProcess",
+        "position": "bottom"
+      }
+    },
+    {
+      "selector": "*[data-tour-id=settings] button[data-tour-id=tourButton]",
+      "content": "That’s it! The products you’ve selected are now uninstalled.  \n If you need further assistance, please check out our [https://www.waves.com/support|Support page] online for detailed instructions on various topics."
+    }
+    
+  ]
+}

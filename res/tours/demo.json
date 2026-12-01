@@ -1,0 +1,242 @@
+{
+  "condition": ["loggedIn"],
+  "view": {
+    "main": "products"
+  },
+  "styles": [
+    {
+      "name": "navigationBarItem",
+      "areas": {
+        "highlightedArea": {
+          "width": 80,
+          "fill": "white",
+          "display": "unset",
+          "pointerEvents": "unset"
+        },
+        "maskArea": {
+          "width": 80
+        }
+      }
+    },
+    {
+      "name": "drawerStyle",
+      "areas": {
+        "highlightedArea": {
+          "transform": "translateX(1.5rem) scaleX(0.91)",
+          "display": "undefined"
+        }
+      }
+    },
+    {
+      "name": "drawerActionStyle",
+      "areas": {
+        "maskArea": {
+          "transform": "translateY(0.25rem) scaleY(0.9)"
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "selector": "*[data-tour-id=installProducts] button[data-tour-id=tourButton]",
+      "content": "Follow the steps in this tutorial to install demos of Waves plugins."
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] button[data-tour-id=tourButton]",
+      "content": "You can demo Waves plugins for an unlimited time. Note that plugins in demo mode will introduce periodic audio mutes. [https://www.waves.com/support/how-do-plugins-running-in-demo-mode-work|Learn more about Demo Mode.] "
+    },
+    {
+      "view": {
+        "main": "products",
+        "group": "allProducts"
+      },
+      "selector":"*[data-tour-id=installProducts] .tabs button[aria-label='All products']",
+      "content":"To install a demo, start on the All Products tab.",
+      "skipTransition": true,
+      "options": {
+        "stepInteraction": true,
+        "disableOptimizations": true,
+        "filterMajorVersion": "latest"
+      },
+      "action":{
+        "type":"click",
+        "target": "*[data-tour-id=installProducts] .tabs button[aria-label='All products']"
+      },
+      "actionAfter": {
+        "type": "click",
+        "target": "*[data-tour-id=installProducts] *[data-tour-id=searchBox]"
+      }
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] *[data-tour-id=searchBox]",
+      "content": "If you know which product you wish to demo, type its name here.",
+      "options": {
+        "stepInteraction": true,
+        "disableOptimizations": true,
+        "searchPhrase": ""
+      },
+      "action": {
+        "type": "focus",
+        "target": "*[data-tour-id=installProducts] *[data-tour-id=searchBox]"
+      },
+      "actionAfter": {
+        "type": "blur",
+        "target": "*[data-tour-id=installProducts] *[data-tour-id=searchBox]"
+      }
+    },
+    {
+      "selector":"*[data-tour-id=installProducts] .scrollbar-container",
+      "content": "You can also browse this list to find which plugins you want to demo.\n \n <b>Select at least one product</b> in order to continue.",
+      "emphasized": true,
+      "options": {
+        "stepInteraction": true,
+        "matchElementPosition": true,
+        "optimizeDrawer": true,
+        "filterMajorVersion": "latest"
+      },
+      "continueIf": "*[data-tour-id=installProducts] .productsDrawer",
+      "continueIfMessage": "Select a product to continue",
+      "spanContinueIf": "all"
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] .drawer .products",
+      "content": "Review the plugins you have selected to demo, and make sure they are all listed.",
+      "mutationObservables": [ "ul[role='table']" ],
+      "position": {
+        "type": "center"
+      },
+      "options": {
+        "stepInteraction": true,
+        "matchElementPosition": true,
+        "filterMajorVersion": "latest"
+      },
+      "action": {
+        "type": "scrollToTop",
+        "target": "*[data-tour-id=installProducts] .drawer .scrollbar-container"
+      }
+    },
+    {
+      "selector":"*[data-tour-id=installProducts] .drawer .scrollbar-container [class='field notices ']",
+      "content": "Make sure you review and <b>acknowledge the notice</b> in this section before continuing.",
+      "emphasized": true,
+      "resizeObservables": [ ".notice:nth-of-type(1)", ".notice:nth-of-type(2)", ".notice:nth-of-type(3)", ".notice:nth-of-type(4)" ],
+      "options": {
+        "stepInteraction": true
+      },
+      "condition": {
+        "type": "presence",
+        "selector": "*[data-tour-id=installProducts] .drawer .scrollbar-container [class='field notices ']"
+      },
+      "continueIf": "*[data-tour-id=installProducts]:not(:has(.notice:not(.confirmed)))",
+      "continueIfMessage": "Confirm all notices to continue",
+      "spanContinueIf": "drawerAction"
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] .drawer [class^='collapsible field']",
+      "content": "Choose where to install the samples for the instruments you’re installing.",
+      "mutationObservables": [ ".textWithAction" ],
+      "skipTransition": true,
+      "options": {
+        "stepInteraction": true,
+        "filterMajorVersion": "latest"
+      },
+      "condition": {
+        "type": "presence",
+        "selector": "*[data-tour-id=installProducts] .drawer [class^='collapsible field']"
+      },
+      "action": {
+        "type": "scrollIntoView",
+        "target": "*[data-tour-id=installProducts] .drawer [class^='collapsible field']"
+      }
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] .drawer .targetList",
+      "content": [
+        {
+          "content": "It seems you have a license available for the selected product.\nSelect where to activate the license: to your computer or to a USB drive, if one is connected.\n You may also choose not to activate at this time, by selecting \"Don't Activate License.\" ",
+          "condition": {
+            "type": "absence",
+            "selector": ".focusListItemContainer:nth-child(2 of :has(.product):has(.roundedCheckbox > .checked):has(.deviceName))"
+          }
+        },
+        {
+          "content": "It seems you have licenses available for the selected products.\nSelect where to activate the licenses: to your computer or to a USB drive, if one is connected.\n You may also choose not to activate at this time, by selecting \"Don't Activate License.\" ",
+          "condition": {
+            "type": "presence",
+            "selector": ".focusListItemContainer:nth-child(2 of :has(.product):has(.roundedCheckbox > .checked):has(.deviceName))"
+          }
+        }
+      ],
+      "resizeObservables": [ ".assistanceMessage", ".notice:nth-of-type(1)", ".notice:nth-of-type(2)", ".notice:nth-of-type(3)", ".notice:nth-of-type(4)", ".targetDeviceList" ],
+      "mutationObservables": [ ".notices", "ul:has(.listItem)", ".targetDeviceList" ],
+      "options": {
+        "stepInteraction": true
+      },
+      "condition": {
+        "type": "presence",
+        "selector": "*[data-tour-id=installProducts] .drawer .targetList"
+      },
+      "skipTransition": true,
+      "action": {
+        "type": "click",
+        "target": "*[data-tour-id=installProducts] .drawer .targetList button[tabindex='0']",
+        "condition": {
+          "type": "absence",
+          "selector": "*[data-tour-id=installProducts] .drawer .targetList .targetDeviceList"
+        }
+      }
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] .drawer .actions",
+      "content": [
+        {
+          "content": "Now, click Install & Activate.",
+          "condition": {
+            "type": "presence",
+            "selector": "*[data-tour-id=installProducts] button[data-name~=Activate]"
+          }
+        },
+        {
+          "content": "Now, click Install.",
+          "condition": {
+            "type": "absence",
+            "selector": "*[data-tour-id=installProducts] button[data-name~=Activate]"
+          }
+        }
+      ],
+      "options": {
+        "stepInteraction": true,
+        "matchElementPosition": true,
+        "drawerActionPhase": "userAction",
+        "filterMajorVersion": "latest"
+      }
+    },
+    {
+      "selector": "div.progress",
+      "content": "Tutorial: Installing...",
+      "options": {
+        "drawerActionPhase": "inProcess",
+        "position": "bottom"
+      }
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] button[data-tour-id=tourButton]",
+      "content": [
+        {
+          "content": "That’s it! The plugins you’ve selected will be available in your DAW in Demo Mode, unless their license is activated. \n If you need further assistance, please check out our Support page online for detailed instructions on various topics: [https://www.waves.com/support|Waves.com/Support]",
+          "condition": {
+            "type": "presence",
+            "selector": "li:not([hidden]) .licenseStatus:has(img[alt=\"Activated\"])"
+          }
+        },
+        {
+          "content": "That’s it! The plugins you selected will now be available in your DAW in Demo Mode. \n If you need further assistance, please check out our Support page online for detailed instructions on various topics: [https://www.waves.com/support|Waves.com/Support]",
+          "condition": {
+            "type": "absence",
+            "selector": "li:not([hidden]) .licenseStatus:has(img[alt=\"Activated\"])"
+          }
+        }
+      ]
+    }
+  ]
+}

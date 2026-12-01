@@ -1,0 +1,253 @@
+{
+  "condition": ["loggedIn"],
+  "view": {
+    "main": "products"
+  },
+  "styles": [
+    {
+      "name": "productTypeFilterStyle",
+      "areas": {
+        "maskArea": {
+          "height": "233px"
+        },
+        "highlightedArea": {
+          "height": "233px"
+        }
+      }
+    },
+    {
+      "name": "navigationBarItem",
+      "areas": {
+        "highlightedArea": {
+          "width": 80,
+          "fill": "white",
+          "display": "unset",
+          "pointerEvents": "unset"
+        },
+        "maskArea": {
+          "width": 80
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "selector": "*[data-tour-id=installProducts] button[data-tour-id=tourButton]",
+      "content": "Follow the steps in this tutorial to install legacy versions of Waves plugins."
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] button[data-tour-id=tourButton]",
+      "content": "Before beginning, check which version is supported on your operating system and host version: \n[https://www.waves.com/support/tech-specs/system-requirements#plugins|System Requirements] \n[https://www.waves.com/support/tech-specs/supported-hosts|Supported Hosts]"
+    },
+    {
+      "view": {
+        "main": "products",
+        "group": "allProducts"
+      },
+      "selector":"*[data-tour-id=installProducts] .tabs button[aria-label='All products']",
+      "content":"To install a legacy version, start on the All Products tab.",
+      "skipTransition": true,
+      "options": {
+        "stepInteraction": true
+      },
+      "action":{
+        "type":"click",
+        "target": "*[data-tour-id=installProducts] .tabs button[aria-label='All products']"
+      }
+    },
+    {
+        "selector": "*[data-tour-id=productsFilters]",
+        "content": "Choose the version you wish to install.",
+        "highlightedSelectors": [
+          "*[data-tour-id=productsFilters] .openCloseToggle",
+          "*[data-tour-id=productsFilters] li:nth-child(7)"
+        ],
+        "styles": [ "productTypeFilterStyle" ],
+        "options":{
+          "noMaskBorders": true,
+          "stepInteraction": true,
+          "disableOptimizations": true,
+          "filterMajorVersion": "all"
+        },
+        "skipTransition": true,
+        "action": 
+          {
+            "type": "click",
+            "target": "*[data-tour-id=productsFilters] *[data-tour-id=menu]",
+            "condition": {
+              "type": "absence",
+              "selector": "*[data-tour-id=productsFilters] .dropDownMenu.open"
+            }
+          },
+        "actionAfter": {
+          "type": "click",
+          "target": "*[data-tour-id=installProducts] *[data-tour-id=searchBox]"
+        }
+      },
+    {
+      "selector": "*[data-tour-id=installProducts] *[data-tour-id=searchBox]",
+      "content": "Here you can search for any particular product you wish to install.",
+      "options": {
+        "stepInteraction": true,
+        "disableOptimizations": true,
+        "searchPhrase": ""
+      },
+      "action": {
+        "type": "focus",
+        "target": "*[data-tour-id=installProducts] *[data-tour-id=searchBox]"
+      },
+      "actionAfter": {
+        "type": "blur",
+        "target": "*[data-tour-id=installProducts] *[data-tour-id=searchBox]"
+      }
+    },
+    {
+      "selector":"*[data-tour-id=installProducts] .scrollbar-container",
+      "content": "You can also browse this list to find which products you want to install. \n Make sure you're selecting the correct version. \n \n <b>Select at least one product</b> in order to continue.",
+      "emphasized": true,
+      "options": {
+        "stepInteraction": true,
+        "matchElementPosition": true,
+        "optimizeDrawer": true
+      },
+      "continueIf": "*[data-tour-id=installProducts] .productsDrawer",
+      "continueIfMessage": "Select a product to continue",
+      "spanContinueIf": "all"
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] .drawer .products",
+      "content": "Review the products you’ve selected to make sure they are all there, and that they're in the correct version.",
+      "mutationObservables": [ "ul[role='table']" ],
+      "position": {
+        "type": "center"
+      },
+      "options": {
+        "stepInteraction": true,
+        "matchElementPosition": true,
+        "optimizeDrawer": "timeout"
+      },
+      "action": {
+        "type": "scrollToTop",
+        "target": "*[data-tour-id=installProducts] .drawer .scrollbar-container"
+      }
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] .drawer [class^='collapsible field']",
+      "content": "Choose where to install the samples for the instruments you’re installing.",
+      "mutationObservables": [ ".textWithAction" ],
+      "skipTransition": true,
+      "options": {
+        "stepInteraction": true
+      },
+      "condition": {
+        "type": "presence",
+        "selector": "*[data-tour-id=installProducts] .drawer [class^='collapsible field']"
+      },
+      "action": {
+        "type": "scrollIntoView",
+        "target": "*[data-tour-id=installProducts] .drawer [class^='collapsible field']"
+      }
+    },
+    {
+      "selector":"*[data-tour-id=installProducts] .drawer .scrollbar-container [class='field notices ']",
+      "content": "Make sure you review and <b>acknowledge the notice</b> in this section before continuing.",
+      "emphasized": true,
+      "resizeObservables": [ ".notice:nth-of-type(1)", ".notice:nth-of-type(2)", ".notice:nth-of-type(3)", ".notice:nth-of-type(4)" ],
+      "options": {
+        "stepInteraction": true
+      },
+      "condition": {
+        "type": "presence",
+        "selector": "*[data-tour-id=installProducts] .drawer .scrollbar-container [class='field notices ']"
+      },
+      "continueIf": "*[data-tour-id=installProducts]:not(:has(.notice:not(.confirmed)))",
+      "continueIfMessage": "Confirm all notices to continue",
+      "spanContinueIf": "drawerAction"
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] .drawer .targetList",
+      "content": "Select where to activate the license: to your computer or to a USB drive, if one is connected.\n You may also choose not to activate at this time, by selecting \"Don't Activate License.\" ",
+      "resizeObservables": [ ".assistanceMessage", ".notice:nth-of-type(1)", ".notice:nth-of-type(2)", ".notice:nth-of-type(3)", ".notice:nth-of-type(4)", ".targetDeviceList" ],
+      "mutationObservables": [ ".notices", "ul:has(.listItem)", ".targetDeviceList" ],
+      "options": {
+        "stepInteraction": true
+      },
+      "condition": {
+        "type": "presence",
+        "selector": "*[data-tour-id=installProducts] .drawer .targetList"
+      },
+      "skipTransition": true,
+      "action": {
+        "type": "click",
+        "target": "*[data-tour-id=installProducts] .drawer .targetList button[tabindex='0']",
+        "condition": {
+          "type": "absence",
+          "selector": "*[data-tour-id=installProducts] .drawer .targetList .targetDeviceList"
+        }
+      }
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] .drawer .actions",
+      "content": [
+        {
+          "content": "Now, click Install.",
+          "condition": {
+            "type": "absence",
+            "selector": "*[data-tour-id=installProducts] button[data-name~=Activate]"
+          }
+        },
+        {
+          "content": "Now, click Install & Activate.",
+          "condition": {
+            "type": "presence",
+            "selector": "*[data-tour-id=installProducts] button[data-name~=Activate]"
+          }
+        }
+      ],
+      "options": {
+        "stepInteraction": true,
+        "matchElementPosition": true,
+        "drawerActionPhase": "userAction"
+      }
+    },
+    {
+      "selector": "dialog[class='unsupportedOS']",
+      "content": "Note that the version you're trying to install is not officially supported on your operating system. It may work fine, but we can't guarantee it.",
+      "options": {
+        "stepInteraction": true,
+        "drawerActionPhase": "warning"
+      },
+      "condition":{
+        "type": "presence",
+        "selector": "dialog[class='unsupportedOS']"
+      }
+    },
+    {
+      "selector": "div.progress",
+      "content": "Tutorial: Installing...",
+      "options": {
+        "drawerActionPhase": "inProcess",
+        "position": "bottom"
+      }
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] button[data-tour-id=tourButton]",
+      "content": [
+        {
+          "content": "That’s it! The plugins are now installed in the version you selected. \n Please note that this process does not activate the license, unless you have selected a licensed product. To learn how to activate licenses, refer to the [https://www.waves.com/support/activate-licenses|Activate Licenses] article. \n If you need further assistance, please check out our [https://www.waves.com/support|Support page] online for detailed instructions on various topics.",
+          "condition": {
+            "type": "presence",
+            "selector": "li:not([hidden]) .licenseStatus:has(img[alt=\"Activated\"])"
+          }
+        },
+        {
+          "content": "That’s it! The plugins are now installed in the version you selected. \n Please note that this process does not activate the license. To learn how to activate licenses, refer to the [https://www.waves.com/support/activate-licenses|Activate Licenses] article. \n If you need further assistance, please check out our [https://www.waves.com/support|Support page] online for detailed instructions on various topics.",
+          "condition": {
+            "type": "absence",
+            "selector": "li:not([hidden]) .licenseStatus:has(img[alt=\"Activated\"])"
+          }
+        }
+      ]
+    }
+  ]
+}

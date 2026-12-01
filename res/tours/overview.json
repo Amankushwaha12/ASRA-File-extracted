@@ -1,0 +1,195 @@
+{
+  "condition": ["loggedIn"],
+  "view": {
+    "main": "subscription"
+  },
+  "styles": [
+    {
+      "name": "sidebarStyle",
+      "areas": {
+        "maskArea": {
+          "transform": "scaleX(0.875)"
+        },
+        "highlightedArea": {
+          "transform": "scaleX(0.875)"
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "view": {
+        "main": "subscription"
+      },
+      "selector": "*[data-tour-id=creativeAccess] .tourButton ul",
+      "content": "Welcome to Waves Central! \n In this menu, you will find tours to guide you through various actions in Waves Central.",
+      "resizeObservables": [ "*[data-tour-id=creativeAccess] .tourButton ul" ],
+      "skipTransition": true,
+      "options": {
+        "noMaskBorders": true
+      },
+      "action": {
+        "type": "click",
+        "target": "*[data-tour-id=tourButton]",
+        "condition": {
+          "type": "absence",
+          "selector": "*[data-tour-id=creativeAccess] .tourButton.open"
+        }
+      },
+      "actionAfter": {
+        "type": "click",
+        "target": "*[data-tour-id=tourButton]",
+        "condition": {
+          "type": "presence",
+          "selector": "*[data-tour-id=creativeAccess] .tourButton.open"
+        }
+      }
+    },
+    {
+      "selector": "*[data-tour-id=tourButton]",
+      "content": "Continue this tour to learn about the different pages and features of Waves Central."
+    },
+    {
+      "selector": [
+        "*[data-tour-id=creativeAccess] *[data-tour-id=userControls]"
+      ],
+      "content": "From this menu, log out of Waves Central or access your profile page on Waves.com.",
+      "highlightedSelectors": [
+        "*[data-tour-id=userControls]",
+        "*[data-tour-id=userControls] + ul li",
+        "*[data-tour-id=userControls] + ul li:last-child"
+      ],
+      "skipTransition": true,
+      "action": {
+        "type": "click",
+        "target": "*[data-tour-id=creativeAccess] *[data-tour-id=userControls]",
+        "condition": {
+          "type": "absence",
+          "selector": "*[data-tour-id=creativeAccess] .userControls > .open"
+        }
+      },
+      "actionAfter": {
+        "type": "click",
+        "target": "*[data-tour-id=creativeAccess] *[data-tour-id=userControls]",
+        "condition": {
+          "type": "presence",
+          "selector": "*[data-tour-id=creativeAccess] .userControls > .open"
+        }
+      }
+    },
+    {
+      "selector": "*[data-tour-id=refreshIcon]",
+      "content": "The Refresh button will re-sync Waves Central with your account, and check whether any changes were made to licenses or devices."
+    },
+    {
+      "selector": "*[data-tour-id=notificationsIcon]",
+      "content": "Click the Notifications button to view updates from your Waves account."
+    },
+    {
+      "selector": "*[class=navigationBar]",
+      "content": "Use the buttons on this panel to navigate between Waves Central’s different pages.",
+      "styles": [ "sidebarStyle" ],
+      "position": {
+        "type": "right",
+        "centerOnEdge": true
+      }
+    },
+    {
+      "selector": "*[data-tour-id=creativeAccess] .scrollbar-container",
+      "content": "Waves Creative Access page: This is where you manage your Waves Creative Access plugin subscriptions.",
+      "view":{
+        "main": "subscription"
+      },
+      "options": {
+        "matchElementPosition": true
+      }
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] .scrollbar-container",
+      "content": "Install Products page: This is where you can install any Waves product, including the products you own.",
+      "view":{
+        "main": "products"
+      },
+      "options": {
+        "matchElementPosition": true
+      }
+    },
+    {
+      "selector": "*[data-tour-id=licenses] .scrollbar-container",
+      "content": "Licenses page: This is where you can view your licenses, activate or deactivate them, and move them between different devices.",
+      "view":{
+        "main": "licenses"
+      },
+      "options": {
+        "matchElementPosition": true
+      }
+    },
+    {
+      "selector": "*[data-tour-id=offlineInstaller] .scrollbar-container",
+      "content": "Offline Installer page: Here you can create offline installers in order to install products on computers with no internet connection.",
+      "view": {
+        "main": "offline"
+      },
+      "options": {
+        "matchElementPosition": true
+      }
+    },
+    {
+      "selector": "*[data-tour-id=illugen] .scrollbar-container",
+      "content": "ILLUGEN page: This is where you install ILLUGEN, a text-to-sound engine for creating unique one-shots, loops and SFX.",
+      "view": {
+        "main": "illugen"
+      },
+      "options": {
+        "matchElementPosition": true
+      }
+    },
+    {
+      "selector": "*[data-tour-id=studioVerse] .scrollbar-container",
+      "content": "StudioVerse page: Here you will find various ways to access the StudioVerse community of plugin chain presets, by installing all the necessary software.",
+      "view":{
+        "main": "studioVerse"
+      },
+      "options": {
+        "matchElementPosition": true
+      }
+    },
+    {
+      "selector": "*[data-tour-id=whatsNew] .scrollbar-container",
+      "content": "What’s New? page: Here you can find the latest releases from Waves, and special deals picked just for you.",
+      "view":{
+        "main": "whatsNew"
+      },
+      "options": {
+        "matchElementPosition": true
+      }
+    },
+    {
+      "selector": "*[data-tour-id=settings] .scrollbar-container",
+      "content": "Settings page: Here you can customize your Waves Central preferences : adjust appearance, manage default folders, uninstall products, and more.",
+      "view":{
+        "main": "settings"
+      },
+      "options": {
+        "matchElementPosition": true
+      }
+    },
+    {
+      "selector": "*[data-tour-id=support] .scrollbar-container",
+      "content": "Support page: Here you will find links to important support articles and information.",
+      "view":{
+        "main": "support"
+      },
+      "options": {
+        "matchElementPosition": true
+      }
+    },
+    {
+      "selector": "*[data-tour-id=support] *[data-tour-id=tourButton]",
+      "content": "That's it for this tour.\n More in-depth tours are available: Click on the Tour icon to learn more about what you can do in Waves Central.",
+      "options": {
+        "closeOnTourMenuOpen": true
+      }
+    }
+  ]
+}

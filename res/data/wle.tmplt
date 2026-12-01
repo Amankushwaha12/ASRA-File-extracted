@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LicenseFile>
+<FileDesc>
+ <DeviceID>${DEVICE_ID}</DeviceID>
+ <ClientID>${CLIENT_ID}</ClientID>
+ <DeviceType>${DEVICE_TYPE}</DeviceType>
+ <DeviceName>${DEVICE_NAME}</DeviceName>
+ <FileVersion>2</FileVersion>
+ <LastSync>${TODAY}</LastSync>
+ <NextSync>${MONTH_AHEAD}</NextSync>
+ <ConsentStatusID>${CONSENT}</ConsentStatusID>
+</FileDesc>
+</LicenseFile>

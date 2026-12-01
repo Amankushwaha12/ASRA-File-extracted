@@ -1,0 +1,197 @@
+{
+  "condition": ["loggedIn"],
+  "view": {
+    "main": "products"
+  },
+  "styles": [
+    {
+      "name": "navigationBarItem",
+      "areas": {
+        "highlightedArea": {
+          "width": 80,
+          "fill": "white",
+          "display": "unset",
+          "pointerEvents": "unset"
+        },
+        "maskArea": {
+          "width": 80
+        }
+      }
+    },
+    {
+      "name": "drawerStyle",
+      "areas": {
+        "highlightedArea": {
+          "transform": "translateX(1.5rem) scaleX(0.91)",
+          "display": "undefined"
+        }
+      }
+    },
+    {
+      "name": "drawerTargetStyle",
+      "areas": {
+        "highlightedArea": {
+          "transform": "translate(1.5rem, 0.5rem) scaleX(0.91)",
+          "display": "undefined"
+        }
+      }
+    },
+    {
+      "name": "drawerActionStyle",
+      "areas": {
+        "maskArea": {
+          "transform": "translateY(0.25rem) scaleY(0.9)"
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "selector": "*[data-tour-id=installProducts] button[data-tour-id=tourButton]",
+      "content": "Follow the steps in this tutorial to install your Waves products.",
+      "options": {
+        "searchPhrase": ""
+      },
+      "onShow": {
+        "type": "click",
+        "target": "*[data-tour-id=nav-products]"
+      }
+    },
+    {
+      "view": {
+        "main": "products",
+        "group": "myProducts"
+      },
+      "selector":"*[data-tour-id=installProducts] .tabs button[aria-label='My Products']",
+      "content":"Start here, at the My Products tab.",
+      "options": {
+
+        "stepInteraction": true
+      },
+      "action":{
+        "type":"click",
+        "target": "*[data-tour-id=installProducts] .tabs button[aria-label='My Products']"
+      }
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] [data-tour-id=productListHeader] .roundedCheckbox div",
+      "content": "Click this checkbox to select all your products at once.",
+      "options": {
+        "stepInteraction": true,
+        "optimizeDrawer": true
+      }
+    },
+    {
+      "selector":"*[data-tour-id=installProducts] .scrollbar-container",
+      "content": "Or, select from this list the products you wish to install.  \n \n <b>Select at least one product</b> in order to continue.",
+      "emphasized": true,
+      "options": {
+        "stepInteraction": true,
+        "matchElementPosition": true,
+        "optimizeDrawer": true
+      },
+      "continueIf": "*[data-tour-id=installProducts] .productsDrawer",
+      "continueIfMessage": "Select a product to continue",
+      "spanContinueIf": "all"
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] .drawer .products",
+      "content": "Review the Summary section and make sure all the products you wish to install are listed.",
+      "mutationObservables": [ "ul[role='table']" ],
+      "position": {
+        "type": "center"
+      },
+      "options": {
+        "stepInteraction": true,
+        "matchElementPosition": true,
+        "optimizeDrawer": "timeout"
+      },
+      "skipTransition": true,
+      "action": {
+        "type": "scrollIntoView",
+        "target": "*[data-tour-id=installProducts] .drawer .assistanceMessage"
+      }
+    },
+    {
+      "selector":"*[data-tour-id=installProducts] .drawer .scrollbar-container [class='field notices ']",
+      "content": "Make sure you review and <b>acknowledge the notice</b> in this section before continuing.",
+      "emphasized": true,
+      "resizeObservables": [ ".notice:nth-of-type(1)", ".notice:nth-of-type(2)", ".notice:nth-of-type(3)", ".notice:nth-of-type(4)" ],
+      "options": {
+        "stepInteraction": true
+      },
+      "condition": {
+        "type": "presence",
+        "selector": "*[data-tour-id=installProducts] .drawer .scrollbar-container [class='field notices ']"
+      },
+      "continueIf": "*[data-tour-id=installProducts]:not(:has(.notice:not(.confirmed)))",
+      "continueIfMessage": "Confirm all notices to continue",
+      "spanContinueIf": "drawerAction"
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] .drawer [class^='collapsible field']",
+      "content": "Choose where to install the samples for the instruments you’re installing.",
+      "mutationObservables": [ ".textWithAction" ],
+      "skipTransition": true,
+      "options": {
+        "stepInteraction": true
+      },
+      "action": {
+        "type": "scrollIntoView",
+        "target": "*[data-tour-id=installProducts] .drawer [class^='collapsible field']"
+      },
+      "condition": {
+        "type": "presence",
+        "selector": "*[data-tour-id=installProducts] .drawer [class^='collapsible field']"
+      }
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] .drawer .targetList",
+      "content": "Select where to activate the license: to your computer or to a USB drive, if one is connected.\n You may also choose not to activate at this time, by selecting \"Don't Activate License.\" ",
+      "resizeObservables": [ ".assistanceMessage", ".notice:nth-of-type(1)", ".notice:nth-of-type(2)", ".notice:nth-of-type(3)", ".notice:nth-of-type(4)", ".targetDeviceList" ],
+      "mutationObservables": [ ".notices", "ul:has(.listItem)", ".targetDeviceList" ],
+      "options": {
+        "stepInteraction": true
+      },
+      "condition": {
+        "type": "presence",
+        "selector": "*[data-tour-id=installProducts] .drawer .targetList"
+      },
+      "skipTransition": true,
+
+      "action": {
+        "type": "click",
+        "target": "*[data-tour-id=installProducts] .drawer .targetList button[tabindex='0']",
+        "condition": {
+          "type": "absence",
+          "selector": "*[data-tour-id=installProducts] .drawer .targetList .targetDeviceList"
+        }
+      }
+
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] .drawer .actions",
+      "content": "Now, click on this button to start the installation.",
+
+      "options": {
+        "stepInteraction": true,
+        "matchElementPosition": true,
+        "drawerActionPhase": "userAction"
+      }
+
+    },
+    {
+      "selector": "div.progress",
+      "content": "Tutorial: Installing...",
+      "options": {
+        "drawerActionPhase": "inProcess",
+        "position": "bottom"
+      }
+    },
+    {
+      "selector": "*[data-tour-id=installProducts] button[data-tour-id=tourButton]",
+      "content": "That’s it! Your products are ready to go. \n If you need further assistance, please check out our Support page online for detailed instructions on various topics: [https://www.waves.com/support|Waves.com/Support]"
+    }
+
+  ]
+}

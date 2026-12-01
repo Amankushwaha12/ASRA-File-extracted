@@ -1,0 +1,48 @@
+{
+  "condition": ["loggedIn"],
+  "styles": [
+
+  ],
+  "view": {
+    "main": "subscription"
+  },
+  "steps": [
+    {
+      "selector": "*[data-tour-id=creativeAccess] *[data-tour-id=tourButton]",
+      "content": "Learn more about the Creative Access page."
+    },
+    {
+      "selector":"*[data-tour-id=creativeAccess] .scrollbar-container",
+      "content": "Use this page to install and activate Waves Creative Access plugin subscriptions.",
+      "options": {
+        "matchElementPosition": true
+      }
+    },
+    {
+      "selector": "*[data-tour-id=creativeAccess] .smart",
+      "content": "This section shows whether any action is required for your subscription plugins, such as subscribing, installing, activating, or updating."
+    },
+    {
+      "selector": "*[data-tour-id=subscriptions]",
+      "content": "A list of your subscriptions and their activation status will appear here.",
+      "highlightedSelectors": [
+        "*[data-tour-id=subscriptions]",
+        "*[data-tour-id=subscriptions] li:last-child"
+      ]
+    },
+    {
+      "selector":"*[data-tour-id=creativeAccess] .footer",
+      "content": "Useful links to other products and downloads are listed here if needed.",
+      "options": {
+        "matchElementPosition": true
+      },
+      "position": {
+        "type": "top"
+      }
+    },
+    {
+      "selector": "*[data-tour-id=creativeAccess] *[data-tour-id=tourButton]",
+      "content": "That's it for this tour.\n If you need further assistance, please check out our Support page online for detailed instructions on various topics: [https://www.waves.com/support|Waves.com/Support]"
+    }
+  ]
+}

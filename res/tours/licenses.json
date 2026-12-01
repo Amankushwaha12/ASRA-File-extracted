@@ -1,0 +1,98 @@
+{
+  "condition": ["loggedIn"],
+  "view": {
+    "main": "licenses"
+  },
+  "styles": [
+    {
+      "name": "navigationBarItem",
+      "areas": {
+        "highlightedArea": {
+          "width": 80,
+          "fill": "white",
+          "display": "unset",
+          "pointerEvents": "unset"
+        },
+        "maskArea": {
+          "width": 80
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "selector": "*[data-tour-id=licenses] button[data-tour-id=tourButton]",
+      "content": "Follow this tour to learn more about the Licenses page."
+    },
+    {
+      "selector": ".licensesView",
+      "content": "On this page, you can manage your licenses: activate, deactivate and move between devices and computers."
+    },
+    {
+      "selector":"*[data-tour-id=licenses] .tabs",
+      "content":"Use these tabs to navigate in the Licenses page."
+    },
+    {
+      "selector": "*[data-tour-id=licensesView] .tabs button[aria-label='Not Activated']",
+      "content":"The Not Activated tab will show you licenses in your account that are not currently activated to any device.\n This tab is not visible if all of your licenses are activated.",
+      "action":{
+        "type":"click",
+        "target": "*[data-tour-id=licensesView] .tabs button[aria-label='Not Activated']"
+      }
+    },
+    {
+      "selector": "*[data-tour-id=licensesView] .tabs button[aria-label='Connected Devices']",
+      "content":"The Connected Devices tab will show you all the licenses that are activated to the computer you are currently using, or to any USB device that is connected to it. Expanding each device on this page will show you the licenses activated on it. \n For Waves plugins to fully function on a computer, the licenses must be listed under the “Connected Devices” tab.",
+     "action":{
+      "type": "click",
+      "target": "*[data-tour-id=licensesView] .tabs button[aria-label='Connected Devices']"
+     }
+    },
+    {
+      "selector": "*[data-tour-id=licensesView] .tabs button[aria-label='Disconnected Devices']",
+      "content":"The Disconnected Device tab will show all licenses that are not activated on your current computer, but rather on other devices such as other computers, or USB devices which are not currently connected. [] This tab will only appear if you have licenses activated on another device.",
+      "action":{
+        "type": "click",
+        "target": "*[data-tour-id=licensesView] .tabs button[aria-label='Disconnected Devices']"
+       }
+    },
+    {
+      "selector": "*[data-tour-id=licenses] *[data-tour-id=productsFilters]",
+      "content": "The View menu can filter what is shown on each device. For example, which version of plugins and/or Live applications.",
+      "highlightedSelectors": [
+        "*[data-tour-id=licenses] *[data-tour-id=productsFilters]",
+        "*[data-tour-id=licenses] *[data-tour-id=productsFilters] li:last-child"
+      ],
+    
+    "action": {
+      "type": "click",
+      "target": "*[data-tour-id=licenses] *[data-tour-id=productsFilters] *[data-tour-id=menu]"
+    }
+    },
+    {
+      "selector": "*[data-tour-id=licensesView] .drawer .scrollbar-container",
+      "content": "Any time you select a license, the Summary section will open.",
+      "action": {
+        "type": "click",
+        "target": "ul.deviceList .device li .roundedCheckbox div"
+      }
+    },
+    {
+      "selector": "*[data-tour-id=licensesView] .drawer .scrollbar-container",
+      "content": "In this section, you can review which licenses you have selected and see what device they're currently activated on. Under 'Target for Licenses' you can choose a new target device for the license, if needed.",
+      "actionAfter": {
+        "type": "click",
+        "target": "ul.productsList li .roundedCheckbox div"
+      }
+    },
+    {
+      "selector":"*[data-tour-id=licensesView] .tabs button[aria label='Export licenses status to a csv file'] .img",
+      "content": "You can export the current status of your licenses to a CSV file. This is useful in case you have many licenses across many devices."
+    },
+    {
+      "selector": "*[data-tour-id=licenses] button[data-tour-id=tourButton]",
+      "content": "That is it for this tour.[]If you need further assistance, please check out our Support page online for detailed instructions on various topics: [support|Waves.com/Support]"
+    }
+   
+  ]
+}

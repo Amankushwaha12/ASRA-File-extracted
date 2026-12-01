@@ -1,0 +1,837 @@
+[
+  {
+    "displayName": "ABILITY {0}",
+    "pattern": "^ABILITY(\\d+)(?:Pro)?",
+    "os": "windows"
+  },
+  {
+    "displayName": "Ableton Live {0}",
+    "pattern": "Ableton.Live.(\\d+)|^Live[0-9 .]*$|^ABLETO~1$|^Ableton$"
+  },
+  {
+    "displayName": "Ableton Plugin Scanner",
+    "pattern": "^Ableton Plugin Scanner$",
+    "os": "windows"
+  },
+  {
+    "displayName": "ACID Music Studio {0}",
+    "pattern": "musicstudio(\\d{1,2})\\d*$|sfvstserver|^acidmusic$",
+    "os": "windows"
+  },
+  {
+    "displayName": "ACID Pro {0}",
+    "pattern": "^acid(\\d{1,2})0|^acidpro$|^acidsuite$|^acidnext$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Acoustica",
+    "pattern": "^Acoustica$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Acoustica Spin It Again",
+    "pattern": "^spinitagain",
+    "os": "windows"
+  },
+  {
+    "displayName": "Adobe Audition {0}",
+    "pattern": "Adobe Audition(?: CC)? ?(\\d+)?|^dvaaudiofilterscan$|^Audition$"
+  },
+  {
+    "displayName": "Adobe Premiere Pro {0}",
+    "pattern": "Adobe Premiere Pro ?(\\d+)?|^PProHeadless$"
+  },
+  {
+    "displayName": "Aires Studio",
+    "pattern": "^aires$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Antelope Discreet {0}",
+    "pattern": "^discrete(\\d+)_hybrid",
+    "os": "windows"
+  },
+  {
+    "displayName": "Ardour",
+    "pattern": "^Ardour$|^ardour-vst3-scanner",
+    "os": "windows"
+  },
+  {
+    "displayName": "Audacity",
+    "pattern": "^audacity$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Audio Input FX",
+    "pattern": "^INVM$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Audio Plugin Scan Server",
+    "pattern": "^audio_plugin_scan_server",
+    "os": "windows"
+  },
+  {
+    "displayName": "Audio Studio {0}",
+    "pattern": "^Audiostudio(\\d*)?",
+    "os": "windows"
+  },
+  {
+    "displayName": "AudioDesk",
+    "pattern": "MOTU_VST_Examiner|^AD$",
+    "os": "windows"
+  },
+  {
+    "displayName": "AudioGridder Server",
+    "pattern": "^AudioGridderServer",
+    "os": "windows"
+  },
+    {
+    "displayName": "AudioPluginHost",
+    "pattern": "^AudioPluginHost",
+    "os": "windows"
+  },
+  {
+    "displayName": "Audirvana",
+    "pattern": "^Audirvana$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Band-in-a-Box",
+    "pattern": "^bbw64$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Bass Fingers",
+    "pattern": "Bass Fingers(?: App)?$"
+  },
+  {
+    "displayName": "Bass Slapper",
+    "pattern": "Bass Slapper(?: App)?$"
+  },
+  {
+    "displayName": "Bidule",
+    "pattern": "^PlogueBidule(?:_x64)?$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Bitbridge Teleport Server",
+    "pattern": "Bitbridge",
+    "os": "windows"
+  },
+  {
+    "displayName": "Bitwig Studio",
+    "pattern": "^Bitwig ?Studio$|^BitwigAudioEngine|^BitwigPluginHost"
+  },
+  {
+    "displayName": "Blue Cat's {0}",
+    "pattern": "^Blue Cat's (Axiom|PatchWork)$",
+    "os": "windows"
+  },
+  {
+    "displayName": "CakeWalk Application",
+    "pattern": "^Cakewalk$",
+    "os": "windows"
+  },
+  {
+    "displayName": "CakeWalk VST scanner",
+    "pattern": "^VSTScan$"
+  },
+  {
+    "displayName": "Camelot",
+    "pattern": "^Camelot$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Cantabile",
+    "pattern": "^Cantabile(Lite\\d*)?$|^CantabileScanServer(?:\\.x64)?$|^CantabilePerformer",
+    "os": "windows"
+  },
+  {
+    "displayName": "Clavinet",
+    "pattern": "Clavinet(?: App)?$"
+  },
+  {
+    "displayName": "CODEX",
+    "pattern": "^CODEX(?: App)?$",
+    "os": "mac"
+  },
+  {
+    "displayName": "CODEX",
+    "pattern": "^CODEX(?: App)?$",
+    "os": "windows",
+    "metadata": {
+      "companyName": "Waves Audio Ltd."
+    }
+  },
+  {
+    "displayName": "COSMOS",
+    "pattern": "^COSMOS$"
+  },
+  {
+    "displayName": "CR8 Creative Sampler",
+    "pattern": "^CR8 Sampler$"
+  },
+  {
+    "displayName": "Cubase {0}",
+    "pattern": "^.?Cubase ?([a-zA-Z0-9 .]*)"
+  },
+  {
+    "displayName": "DarkAudacity",
+    "pattern": "^darkaudacity$",
+    "os": "windows"
+  },
+  {
+    "displayName": "DaVinci Resolve",
+    "pattern": "^Resolve$"
+  },
+  {
+    "displayName": "DDMF",
+    "pattern": "^Scanslave\\d*$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Dorico",
+    "pattern": "^VSTAudioEngine\\d+$"
+  },
+  {
+    "displayName": "Digital Performer",
+    "pattern": "Digital Performer|^DP$"
+  },
+  {
+    "displayName": "Edius",
+    "pattern": "^EdiusVstHost",
+    "os": "windows"
+  },
+  {
+    "displayName": "Electric {0}",
+    "pattern": "Electric ?(200|88|Grand 80)(?: App)?$"
+  },
+  {
+    "displayName": "Element",
+    "pattern": "^Element(?: App)?$"
+  },
+  {
+    "displayName": "eMotion LV1",
+    "pattern": "eMotion LV1"
+  },
+  {
+    "displayName": "Final Cut Pro",
+    "pattern": "Final Cut Pro",
+    "os": "mac"
+  },
+  {
+    "displayName": "Finale",
+    "pattern": "^Finale$",
+    "os": "windows"
+  },
+  {
+    "displayName": "FL Studio {0}",
+    "pattern": "FL Studio ?([0-9.]*)|^gFL64$|^FL(?: ?64)?(?: \\(scaled\\))?$|^FL \\(extended memory\\)$|^OsxFL$|^FLSTU(?: 64)?$|^v?FL64 ?[0-9.a-zA-Z]*$|^Fruity Loop"
+  },
+  {
+    "displayName": "FL Studio plugin scanner",
+    "pattern": "^ILPluginScanner(?:32|64)?$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Flow Motion",
+    "pattern": "Flow Motion"
+  },
+  {
+    "displayName": "Forte",
+    "pattern": "^PluginManager$",
+    "os": "windows"
+  },
+  {
+    "displayName": "GarageBand",
+    "pattern": "GarageBand(?!StorageExtension|QuickLook|Thumbnail)",
+    "os": "mac"
+  },
+  {
+    "displayName": "GigPerformer{0}",
+    "pattern": "GigPerformer(\\d*)|^grplscn$",
+    "os": "windows"
+  },
+  {
+    "displayName": "GoldWave",
+    "pattern": "^GWVSTBridge64",
+    "os": "windows"
+  },
+  {
+    "displayName": "Grand Rhapsody",
+    "pattern": "Grand Rhapsody(?: App)?$"
+  },
+  {
+    "displayName": "GTR {0}",
+    "pattern": "GTR (\\d+\\.?\\d*)"
+  },
+  {
+    "displayName": "GTRSolo {0}",
+    "pattern": "GTRSolo (\\d+\\.?\\d*)"
+  },
+  {
+    "displayName": "Hindenburg",
+    "pattern": "^HindyWrapper64$|^Hindenburg$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Hollyhock Usine",
+    "pattern": "^Usine$"
+  },
+  {
+    "displayName": "ilbridge (FL Studio)",
+    "pattern": "^ilbridge(?:64)?$",
+    "os": "windows"
+  },
+  {
+    "displayName" : "Ivory Cantabile",
+    "pattern": "^Ivory Cantabile$",
+    "os": "windows"
+  },
+  {
+    "displayName": "iZotope RX {0} Audio Editor",
+    "pattern": "^iZotope RX ?(\\d*) Audio Editor",
+    "os": "windows"
+  },
+  {
+    "displayName": "JamKazam",
+    "pattern": "^JamKazam$",
+    "os": "windows"
+  },
+  {
+    "displayName": "jBridge",
+    "pattern": "^auxhost(?:64)?$",
+    "os": "windows"
+  },
+  {
+    "displayName": "JRiver Media Center",
+    "pattern": "^Media Center (\\d+)$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Komplete Kontrol",
+    "pattern": "^Komplete Kontrol$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Kore {0}",
+    "pattern": "^Kore ?([0-9.]*)$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Light Host",
+    "pattern": "^Light Host",
+    "os": "windows"
+  },
+  {
+    "displayName": "Lightworks Editor",
+    "pattern": "^ntcardvt$",
+    "os": "windows"
+  },
+  {
+    "displayName": "LiveProfessor {0}",
+    "pattern": "^LiveProfessor ?([0-9.]*)|^PluginScannerX64$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Logic Pro",
+    "pattern": "Logic Pro( X)?",
+    "os": "mac"
+  },
+  {
+    "displayName": "LUNA",
+    "pattern": "^LUNA$"
+  },
+  {
+    "displayName": "MainStage {0}",
+    "pattern": "^MainStage ?(\\d+)?",
+    "os": "mac"
+  },
+  {
+    "displayName": "MAGIX Music Maker",
+    "pattern": "^MusicMaker$",
+    "os": "windows"
+  },
+  {
+    "displayName": "MAGIX Video Pro X",
+    "pattern": "^video_pro_x$",
+    "os": "windows"
+  },
+  {
+    "displayName": "MAGIX VstBridge",
+    "pattern": "^VSTBridge(?:64)?_(?:[0-9vu]*)",
+    "os": "windows"
+  },
+  {
+    "displayName": "Maschine {0}",
+    "pattern": "^Maschine ?(\\d+)?"
+  },
+  {
+    "displayName": "Mashup",
+    "pattern": "^Mashup$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Media Composer",
+    "pattern": "AvidMediaComposer"
+  },
+  {
+    "displayName": "MIDIculous {0}",
+    "pattern": "^MIDIculous ?([0-9.]*)?$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Minihost Modular",
+    "pattern": "^MiniHostModular(?:_x64)?$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Mixbus",
+    "pattern": "^Mixbus[0-9cC]*$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Mixcraft {0}",
+    "pattern": "^mixcraft(\\d+)$|^MIXCRA~2$",
+    "os": "windows"
+  },
+  {
+    "displayName": "MixPad",
+    "pattern": "^MixPad$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Movie Studio Platinum",
+    "pattern": "MovieStudioPlatinum(\\d+)",
+    "os": "windows"
+  },
+  {
+    "displayName": "MonsterAudio",
+    "pattern": "^MonsterAudio$",
+    "os": "windows"
+  },
+  {
+    "displayName": "MPC {0}",
+    "pattern": "^MPC ?(Beats)?$",
+    "os": "windows"
+  },
+  {
+    "displayName": "MuLab",
+    "pattern": "^MuLab$"
+  },
+  {
+    "displayName": "MultiTrack {0}",
+    "pattern": "^MultiTrackV(\\d+)$",
+    "os": "windows"
+  },
+  {
+    "displayName": "MultitrackStudio",
+    "pattern": "^MtStudio$",
+    "os": "windows"
+  },
+  {
+    "displayName": "MuseScore {0}",
+    "pattern": "^MuseScore(\\d*)",
+    "os": "windows"
+  },
+  {
+    "displayName": "Music Creator {0}",
+    "pattern": "^CWMC$|^Music Creator ?(\\d*)",
+    "os": "windows"
+  },
+  {
+    "displayName": "n-Track Studio",
+    "pattern": "^ntrack$",
+    "os": "windows"
+  },
+  {
+    "displayName": "NanoHost",
+    "pattern": "^NanoHost(?:64|32)bit",
+    "os": "windows"
+  },
+  {
+    "displayName": "Native Instruments NIScanApp",
+    "pattern": "^ScanPluginsApp_Win32$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Nektarine",
+    "pattern": "^Nektarine$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Notion",
+    "pattern":"^Notion$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Nuendo {0}",
+    "pattern": "^Nuendo ?(\\d+\\.?\\d*)?"
+  },
+  {
+    "displayName": "OBS Studio",
+    "pattern": "^OBS$",
+    "os": "mac"
+  },
+  {
+    "displayName": "OBS Studio",
+    "pattern": "^obs64$",
+    "os": "windows"
+  },
+  {
+    "displayName": "ocenaudio",
+    "pattern": "^ocenvst64$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Orb Composer {0}",
+    "pattern": "^Orb Composer ?(.*)?",
+    "os": "windows"
+  },
+  {
+    "displayName": "OVox",
+    "pattern": "^OVox$"
+  },
+  {
+    "displayName": "Pedalboard {0}",
+    "pattern": "^Pedalboard(\\d+)(?:-64bit)?$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Performer {0}",
+    "pattern": "^Performer( Lite)$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Plugin Doctor",
+    "pattern": "^PluginDoctor\\d*$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Pluginscanner",
+    "pattern": "^PlugInScanner$"
+  },
+  {
+    "displayName": "Plogue Bidule",
+    "pattern": "^PlogueBidule(?:_x64)?$|^Bidule P64$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Pro Tools",
+    "pattern": "Pro ?Tools\\s*(?:[0-9.]+|HD|LE|MP|Express|Ultimate)?$"
+  },
+  {
+    "displayName": "Pro Tools First Application",
+    "pattern": "^ProToolsFirst$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Pro Driver",
+    "pattern": "^ProDriver$",
+    "os": "windows"
+  },
+  {
+    "displayName": "ProppFrexx ONAIR",
+    "pattern": "^ProppFrexx ONAIR",
+    "os": "windows"
+  },
+  {
+    "displayName": "PRS {0}",
+    "pattern": "PRS (Dallas|Archon|V\\d+)"
+  },
+  {
+    "displayName": "PlayoutONE LiveStream",
+    "pattern": "PlayoutONELiveStream",
+    "os": "windows"
+  },
+  {
+    "displayName": "Pyramix",
+    "pattern": "^Pyramix(?:[ 0-9.]+)?$",
+    "os": "windows"
+  },
+  {
+    "displayName": "qwertyGO!",
+    "pattern": "^qwertyGO$"
+  },
+  {
+    "displayName": "Radio Assist",
+    "pattern": "^RadioAssist$",
+    "os": "windows"
+  },
+  {
+    "displayName": "RadioBOSS",
+    "pattern": "^RadioBOSS$",
+    "os": "windows"
+  },
+  {
+    "displayName": "RealBand",
+    "pattern": "^RealBand",
+    "os": "windows"
+  },
+  {
+    "displayName": "ReaMote",
+    "pattern": "^reamote$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Reaper",
+    "pattern": "^REAPER(?:[ 0-9.]+)?(?:_host\\d+)?(?:\\.exe)?$"
+  },
+  {
+    "displayName": "Reason",
+    "pattern": "^Reason ?(?:[ 0-9.]+|Essentials|Intro|Lite|Suite)?$"
+  },
+  {
+    "displayName": "ReValver {0}",
+    "pattern": "^ReValver ?(\\d+)?",
+    "os": "windows"
+  },
+  {
+    "displayName": "ReWire 64-32 Bridge 32bit",
+    "pattern": "^ReWireBridge32$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Plugin Inspector",
+    "pattern": "^PlugInspector$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Renoise",
+    "pattern": "^Renoise$|^AudioPluginServer(?:32|64)$",
+    "os": "windows"
+  },
+  {
+    "displayName": "SADiE {0}",
+    "pattern": "^Sadie([0-9.]+)$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Samplitude",
+    "pattern": "^Sam(?:Silver)?(?:_x64)?$|^MusicStudio(?:_x64)?$",
+    "os": "windows"
+  },
+  {
+    "displayName": "SampleRobot",
+    "pattern": "^SampleRobot$",
+    "os": "windows"
+  },
+  {
+    "displayName": "ILLUGEN",
+    "pattern": "^ILLUGEN$",
+    "os": "mac"
+  },
+  {
+    "displayName": "ILLUGEN",
+    "pattern": "^ILLUGEN$",
+    "os": "windows"
+  },
+  {
+    "displayName": "SAWStudio{0}",
+    "pattern": "^SAWStudio(\\d*|Lite)$",
+    "os": "windows"
+  },
+  {
+    "displayName": "ScanApp (Komplete Kontrol)",
+    "pattern": "^ScanPluginsApp_x64$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Sequel {0}",
+    "pattern": "^Sequel([ 0-9.]*)$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Sequoia x64",
+    "pattern": "Sequoia(?:_u)?_x64",
+    "os": "windows"
+  },
+  {
+    "displayName": "Serato Studio",
+    "pattern": "^Serato ?Studio$"
+  },
+  {
+    "displayName": "Sibelius",
+    "pattern": "^Sibelius$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Singer Song Writer {0}",
+    "pattern": "^Ssw(Lite\\d+)$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Sonar",
+    "pattern": "^SONAR(?:PLT|PDR|LE|PRO|HS|ART|X3|STD)?$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Sound Forge {0}",
+    "pattern": "^(?:AudioStudio|Forge)(\\d{1,2})0?(?:_x64)?$|Sound Forge(?: Pro)?$"
+  },
+  {
+    "displayName": "SOUND FORGE Audio Cleaning Lab",
+    "pattern": "^AMLab_x64$"
+  },
+  {
+    "displayName": "SoundBridge",
+    "pattern": "^SoundBridge$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Soundminer {0}",
+    "pattern": "^Soundminer ?(Gallium|Pro|Plus)?",
+    "os": "windows"
+  },
+  {
+    "displayName": "SoundGrid Applications",
+    "pattern": "^WavesAppwatchdog$|^WavesWatchdog$|^M-DL-WAVES\\d* Control",
+    "os": "windows"
+  },
+  {
+    "displayName": "SoundGrid Inventory",
+    "pattern": "SoundGrid Inventory",
+    "os": "windows"
+  },
+  {
+    "displayName": "SoundGrid QRec",
+    "pattern": "SoundGrid QRec"
+  },
+  {
+    "displayName": "SoundGrid Studio",
+    "pattern": "SoundGrid Studio"
+  },
+  {
+    "displayName": "Studio One",
+    "pattern": "^Studio(?:s)? One|^STUDIO~1$"
+  },
+  {
+    "displayName": "Fender Studio Pro",
+    "pattern": "^Studio Pro"
+  },
+  {
+    "displayName": "Sound it! {0} Pro",
+    "pattern": "^Soundit(\\d*)?Pro"
+  },
+  {
+    "displayName": "Super Rack {0}",
+    "pattern": "SuperRack([A-Za-z0-9. ]*)$"
+  },
+  {
+    "displayName": "Tracks Live",
+    "pattern": "^Tracks Live"
+  },
+  {
+    "displayName": "Unify",
+    "pattern": "^Unify$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Vegas {0}",
+    "pattern": "vegas(\\d{1,2})0",
+    "os": "windows"
+  },
+  {
+    "displayName": "Vegas Movie Studio {0}",
+    "pattern": "^VegasMovieStudio(?:PE)?(\\d{1,2})0$"
+  },
+  {
+    "displayName": "Vienna Ensemble {0}",
+    "pattern": "^Vienna Ensemble(.*)?"
+  },
+  {
+    "displayName": "Vienna Instruments Pro SA",
+    "pattern": "Vienna Instruments Pro Standalone"
+  },
+  {
+    "displayName": "Virtual Audio Stream",
+    "pattern": "^EffectRack64$",
+    "os": "windows"
+  },
+  {
+    "displayName": "VirtualDJ",
+    "pattern": "^virtual ?dj\\d*$",
+    "os": "windows"
+  },
+  {
+    "displayName": "vMix",
+    "pattern": "^vMix64$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Voltage Modular {0}",
+    "pattern": "^Voltage Modular ?(.*)?",
+    "os": "windows"
+  },
+  {
+    "displayName": "VST Host",
+    "pattern": "^vsthost$",
+    "os": "windows"
+  },
+  {
+    "displayName": "VST Plug-In Scanner",
+    "pattern": "^vst[0-9_xX]*scanner$",
+    "os": "windows"
+  },
+  {
+    "displayName": "VST Connect Performer",
+    "pattern": "^VST Connect Performer$",
+    "os": "windows"
+  },
+  {
+    "displayName": "VST Live",
+    "pattern": "^VST Live$",
+    "os": "windows"
+  },
+  {
+    "displayName": "VSTHost Bridge",
+    "pattern": "^VSTHostBridge\\d+",
+    "os": "windows"
+  },
+  {
+    "displayName": "VSTRackEngine",
+    "pattern": "^VSTRackEngine",
+    "os": "windows"
+  },
+  {
+    "displayName": "VSTWrapperBuilder",
+    "pattern": "^VSTWrapperBuilder",
+    "os": "windows"
+  },
+  {
+    "displayName": "Waveform {0}",
+    "pattern": "^Waveform( \\d+)?",
+    "os": "windows"
+  },
+  {
+    "displayName": "WaveLab {0}",
+    "pattern": "^WaveLab( ?(?:Pro)?[0-9._ ]*)?|^lib\\.pluginsupport$|^PluginChecker$"
+  },
+  {
+    "displayName": "Waves Head Tracker",
+    "pattern": "WavesHeadTracker_x64|Waves Head Tracker"
+  },
+  {
+    "displayName": "Waves MultiRack {0}",
+    "pattern": "MultiRack( SoundGrid)?"
+  },
+  {
+    "displayName": "Wavosaur",
+    "pattern": "^Wavosaur"
+  },
+  {
+    "displayName": "Wusik X42",
+    "pattern": "^WusikX42Bridge"
+  },
+  {
+    "displayName": "Zenbeats",
+    "pattern": "^Zenbeats$",
+    "os": "windows"
+  },
+  {
+    "displayName": "Zynewave Podium",
+    "pattern": "^Podium(?: Free)?$",
+    "os": "windows"
+  }
+]

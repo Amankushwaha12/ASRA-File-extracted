@@ -1,0 +1,66 @@
+[
+  {
+    "collapsible": false,
+    "tours": [
+      {
+        "name": "overview",
+        "caption": "Waves Central overview",
+        "separator": true
+      },
+      {
+        "name": "subscription",
+        "caption": "Creative Access page overview"
+      },
+      {
+        "name": "products",
+        "caption": "Install Products page overview"
+      }
+    ]
+  },
+  {
+    "caption": "Installation Tutorials",
+    "collapsible": true,
+    "tours": [
+      {
+        "name": "install",
+        "caption": "Install & Activate Products"
+      },
+      {
+        "name": "demo",
+        "caption": "Demo Waves Plugins"
+      },
+      {
+        "name": "legacy",
+        "caption": "Install Legacy Versions"
+      },
+      {
+        "name": "uninstall",
+        "caption": "Uninstall Products"
+      }
+    ]
+  },
+  {
+    "caption": "Licensing Tutorials",
+    "collapsible": true,
+    "tours": [
+      {
+        "name": "activate",
+        "caption": "Activate Licenses"
+      },
+      {
+        "name": "deactivate",
+        "caption": "Deactivate Licenses",
+        "condition": "NoExternalDrive"
+      },
+      {
+        "name": "deactivate",
+        "caption": "Move/Deactivate Licenses",
+        "condition": "ExternalDrive"
+      },
+      {
+        "name": "recover",
+        "caption": "Recover Licenses"
+      }
+    ]
+  }
+]

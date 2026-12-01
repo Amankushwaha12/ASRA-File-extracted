@@ -1,0 +1,197 @@
+{
+  "condition": ["hasActivated", "loggedIn"],
+  "view": {
+    "main": "licenses"
+  },
+  "styles": [
+    {
+      "name": "navigationBarItem",
+      "areas": {
+        "highlightedArea": {
+          "width": 80,
+          "fill": "white",
+          "display": "unset",
+          "pointerEvents": "unset"
+        },
+        "maskArea": {
+          "width": 80
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "selector": "*[data-tour-id=licenses] button[data-tour-id=tourButton]",
+      "content": "Follow the steps in this tutorial to learn how to deactivate licenses. You can then activate these licenses on a different device.",
+      "options": {
+        "searchPhrase": ""
+      }
+    },
+    {
+      "view": {
+        "main": "licenses",
+        "group": "connected"
+      },
+      "selector":"*[data-tour-id=licenses] .tabs button[aria-label='Connected Devices']",
+      "content":"To deactivate a license, start on the Connected Devices tab.",
+      "skipTransition": true,
+      "options": {
+
+        "stepInteraction": true
+      }
+    },
+    {
+      "selector":"*[data-tour-id=licenses] .scrollbar-container .device .roundedCheckbox div",
+      "content": "You can click on the checkbox here to select all the licenses currently activated on a certain device.",
+      "options": {
+        "stepInteraction": true,
+        "optimizeDrawer": true
+      },
+      "skipTransition": true,
+      "action": [
+        {
+          "type": "scrollToTop",
+          "target": ".licensesView > .scrollbar-container"
+        },
+        {
+          "type": "click",
+          "target": ".devicesList li:not([hidden]) .container:not(.expanded) .device",
+          "applyToAll": true
+        }
+      ]
+    }, 
+   {
+      "selector":"*[data-tour-id=licenses] .scrollbar-container",
+      "content": "Or, you can select specific licenses to deactivate out of this list. \n \n Please <b>select at least one license</b> now to continue.",
+      "emphasized": true,
+      "options": {
+        "stepInteraction": true,
+        "matchElementPosition": true,
+        "optimizeDrawer": true
+      },
+      "continueIf": "*[data-tour-id=licenses] .devicesDrawer",
+      "continueIfMessage": "Select a license to continue",
+      "spanContinueIf": "drawerAction"
+    },
+    {
+      "selector": "*[data-tour-id=licenses] .drawer .licenses",
+      "content": "Review the licenses you've selected to deactivate and make sure they are all there.",
+      "mutationObservables": [ "ul[role='table']" ],
+      "options": {
+        "stepInteraction": true,
+        "matchElementPosition": true,
+        "optimizeDrawer": "timeout"
+      },
+      "action": {
+        "type": "scrollToTop",
+        "target": "*[data-tour-id=licenses] .drawer .scrollbar-container"
+      }
+    },
+    {
+      "selector": "*[data-tour-id=licenses] .drawer .targetList",
+      "content": "You can choose whether to deactivate the licenses or activate them to a different device.",
+      "resizeObservables": [ ".notice:nth-of-type(1)", ".notice:nth-of-type(2)", ".notice:nth-of-type(3)", ".notice:nth-of-type(4)", ".assistanceMessage", ".targetDeviceList" ],
+      "mutationObservables": [ ".notices", "ul:has(.device)", ".targetDeviceList" ],
+      "options": {
+        "stepInteraction": true,
+        "evalConditionOnSync": true
+      },
+      "skipTransition": true,
+      "condition": {
+        "type": "presence",
+        "selector": "*[data-tour-id=licenses] .drawer .targetList .targetDevice:nth-of-type(2)"
+      },
+      "action": {
+        "type": "click",
+        "target": "*[data-tour-id=licenses] .drawer .targetList button[tabindex='0']",
+        "condition": {
+          "type": "absence",
+          "selector": "*[data-tour-id=licenses] .drawer .targetList .targetDeviceList"
+        }
+      }
+    },
+    {
+      "selector":"*[data-tour-id=licenses] .drawer .scrollbar-container [class='field notices ']",
+      "content": "Make sure you review and <b>acknowledge the notice</b> in this section before continuing.",
+      "emphasized": true,
+      "resizeObservables": [ ".notice:nth-of-type(1)", ".notice:nth-of-type(2)", ".notice:nth-of-type(3)", ".notice:nth-of-type(4)" ],
+      "options": {
+        "stepInteraction": true
+      },
+      "condition": {
+        "type": "presence",
+        "selector": "*[data-tour-id=licenses] .drawer .scrollbar-container [class='field notices ']"
+      },
+      "continueIf": "*[data-tour-id=licenses]:not(:has(.notice:not(.confirmed)))",
+      "continueIfMessage": "Confirm all notices to continue",
+      "spanContinueIf": "drawerAction"
+    },
+    {
+      "selector": "*[data-tour-id=licenses] .drawer .actions",
+      "content": [
+        {
+          "content": "Now, click Deactivate.",
+          "condition": {
+            "type": "presence",
+            "selector": "*[data-tour-id=licenses] .drawer .actions > button[data-name='Deactivate']"
+          }
+        },
+        {
+          "content": "Now, click Activate.",
+          "condition": {
+            "type": "presence",
+            "selector": "*[data-tour-id=licenses] .drawer .actions > button[data-name='Activate']"
+          }
+        }
+      ],
+      "options": {
+        "matchElementPosition": true,
+        "stepInteraction": true,
+        "drawerActionPhase": "userAction"
+      }
+    },
+    {
+      "selector": "div.progress",
+      "content": "Tutorial: Deactivating licenses...",
+      "condition": {
+        "type": "presence",
+        "selector": "*[data-tour-id=licenses] .drawer .actions > button[data-name='Deactivate']"
+      },
+      "options": {
+        "drawerActionPhase": "inProcess",
+        "jumpToLabel": "Deactivation",
+        "position": "bottom"
+      }
+    },
+    {
+      "selector": "div.progress",
+      "content": "Tutorial: Moving licenses...",
+      "condition": {
+        "type": "presence",
+        "selector": "*[data-tour-id=licenses] .drawer .actions > button[data-name='Activate']"
+      },
+      "options": {
+        "drawerActionPhase": "inProcess",
+        "jumpToLabel": "USB",
+        "position": "bottom"
+      }
+    },
+    {
+      "selector": "*[data-tour-id=licenses] button[data-tour-id=tourButton]",
+      "content": "That's it. The licenses you selected are now deactivated and available for activation on a different device. \n If you need further assistance, please check out our [https://www.waves.com/support|Support page] online for detailed instructions on various topics.",
+      "options": {
+        "drawerActionPhase": "complete",
+        "jumpFromLabel": "Deactivation"
+      }
+    },
+    {
+      "selector": "*[data-tour-id=licenses] button[data-tour-id=tourButton]",
+      "content": "That's it. The licenses you selected are now moved to a different device. \n If you need further assistance, please check out our [https://www.waves.com/support|Support page] online for detailed instructions on various topics.",
+      "options": {
+        "drawerActionPhase": "complete",
+        "jumpFromLabel": "USB"
+      }
+    }
+   
+  ]
+}
