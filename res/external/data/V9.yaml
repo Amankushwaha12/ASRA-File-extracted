@@ -1,0 +1,32 @@
+--- !define
+
+REPO_NAME: V9
+
+__ifndef__(REPO_REV_EXT):
+    REPO_REV_EXT: ""
+
+--- !define_Mac
+VENDOR_DIR_NAME: Waves/Central
+
+--- !define_Win
+VENDOR_DIR_NAME: Waves Audio/Central
+
+--- !define
+
+COMPANY_NAME: "Waves Audio"
+TOP_DIR_FOR_VERSION: $(REPO_NAME)
+CLOUD_FRONT_INDEX_URL: $(BASE_LINKS_URL)/$(TOP_DIR_FOR_VERSION)/$(REPO_REV)/instl/index.yaml
+
+--- !define_Win
+
+__environment__:
+    - ProgramFiles
+    - ProgramFiles(x86)
+    - ProgramData
+    - PYTHONIOENCODING
+
+
+--- !define_Mac
+
+__environment__:
+    - PYTHONIOENCODING

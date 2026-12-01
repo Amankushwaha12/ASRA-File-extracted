@@ -1,0 +1,16 @@
+--- !define
+
+__include__:
+    url:  $(BASE_LINKS_URL)/admin/$(REPO_NAME)_repo_rev.yaml$(REPO_REV_EXT)
+    copy: $(LOCAL_REPO_BOOKKEEPING_DIR)/$(REPO_NAME)_repo_rev.yaml
+
+__include__:
+        url: $(INDEX_URL)
+        checksum: $(INDEX_CHECKSUM)
+        copy:
+            - $(LOCAL_REPO_BOOKKEEPING_DIR)/index.yaml
+            - $(SITE_REPO_BOOKKEEPING_DIR)/index.yaml
+
+HAVE_INFO_MAP_FOR_COPY: $(NEW_HAVE_INFO_MAP_PATH)
+
+__include_if_exist__: $(SITE_REQUIRE_FILE_PATH)

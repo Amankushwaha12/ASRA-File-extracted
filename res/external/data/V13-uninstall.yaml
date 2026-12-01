@@ -1,0 +1,9 @@
+--- !define
+
+__include__:
+    - V13.yaml
+
+__include_if_exist__:
+    # must read index before require
+    - $(SITE_REPO_BOOKKEEPING_DIR)/index.yaml
+    - $(SITE_REQUIRE_FILE_PATH)

@@ -1,0 +1,16 @@
+--- !define
+
+__include__:
+    - V10.yaml
+
+__include_if_exist__:
+    - $(SITE_REPO_BOOKKEEPING_DIR)/index-fixed.yaml
+    - $(SITE_REQUIRE_FILE_PATH)
+
+CHECK_BINARIES_VERSIONS: yes
+MAIN_IGNORED_TARGETS:
+    - 3b717287-aa1e-48f8-833f-ce3261c53f01  # UNINSTALL_AS_APPLICATION
+    - dae7bc2a-a257-440f-8ca7-f5ce1d999329  # UNINSTALL_AS_PLUGIN
+
+
+OUTPUT_FORMAT: json

@@ -1,0 +1,73 @@
+--- !define_Mac
+
+__environment__:
+  - HOME
+
+HOME_DIR: $(__USER_HOME_DIR__)
+MACOS_WAVESHELL_VST3_DIR: /Library/Audio/Plug-Ins/VST3
+WAVES_DIR: "/Applications/Waves"
+WAVES_SHELLS_DIR_V17: $(WAVES_DIR)/WaveShells V17
+WAVES_SHELLS_DIR_V16: $(WAVES_DIR)/WaveShells V16
+WAVES_SHELLS_DIR_V15: $(WAVES_DIR)/WaveShells V15
+WAVES_SHELLS_DIR_V14: $(WAVES_DIR)/WaveShells V14
+WAVES_SHELLS_DIR_V13: $(WAVES_DIR)/WaveShells V13
+WAVES_SHELLS_DIR_V12: $(WAVES_DIR)/WaveShells V12
+WAVES_SHELLS_DIR_V11: $(WAVES_DIR)/WaveShells V11
+
+--- !define_Win
+__environment__:
+  - HOMEPATH
+  - APPDATA
+  - ProgramW6432
+
+WIN_WAVESHELL_VST3_X64_DIR: $(ProgramW6432)\Common Files\VST3
+
+
+--- !define
+
+MAIN_DOIT_ITEMS:
+  - CLEAR_PROTOOLS_CACHE
+  - TOUCH_VST3_SHELLS
+  - RUN_AU_REG_UTIL
+
+
+--- !index
+
+CLEAR_PROTOOLS_CACHE:
+  name: Clear Pro Tools AAXPlugin cache
+  Mac:
+    actions:
+      doit:
+        - Glober(r"""/Users/Shared/Pro Tools/AAXPlugInCache/WaveShell*""", RmFileOrDir, "path")
+        - Glober(r"""$(HOME_DIR)/Library/Preferences/Avid/Pro Tools/InstalledAAXPlugIns/WaveShell*""", RmFileOrDir, "path")
+  Win:
+    actions:
+      doit:
+        - Glober(r"""C:\Users\Public\Pro Tools\AAXPlugInCache/WaveShell*""", RmFileOrDir, "path")
+        - Glober(r"""$(APPDATA)\Avid\Pro Tools\InstalledAAXPlugIns/WaveShell*""", RmFileOrDir, "path")
+
+TOUCH_VST3_SHELLS:
+  name: Touch VST3 shell files
+  Mac:
+    actions:
+      doit:
+        - Glober("""$(MACOS_WAVESHELL_VST3_DIR)/WaveShell*.vst3""", Touch, "path")
+        - Glober("""$(MACOS_WAVESHELL_VST3_DIR)/WaveShell*.vst3/Contents/Info.plist""", Touch, "path")
+        - Glober("""$(MACOS_WAVESHELL_VST3_DIR)/WaveShell*.vst3/Contents/MacOS/WaveShell*-VST3""", Touch, "path")
+  Win:
+    actions:
+      doit:
+        - Glober(r"""$(WIN_WAVESHELL_VST3_X64_DIR)\WaveShell*_x64.vst3""", Touch, "path")
+
+RUN_AU_REG_UTIL:
+  name: run AU Reg Utility in all versions
+  Mac:
+    actions:
+      doit:
+        - ShellCommand(r'''"$(WAVES_SHELLS_DIR_V17)/Waves AU Reg Utility 17.app/Contents/MacOS/Waves AU Reg Utility" -s --log "$(HOME)/Library/Application Support/Waves Audio/Waves Central/Logs/AURegUtility.log"''', ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_SHELLS_DIR_V16)/Waves AU Reg Utility 16.app/Contents/MacOS/Waves AU Reg Utility" -s --log "$(HOME)/Library/Application Support/Waves Audio/Waves Central/Logs/AURegUtility.log"''', ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_SHELLS_DIR_V15)/Waves AU Reg Utility 15.app/Contents/MacOS/Waves AU Reg Utility" -s --log "$(HOME)/Library/Application Support/Waves Audio/Waves Central/Logs/AURegUtility.log"''', ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_SHELLS_DIR_V14)/Waves AU Reg Utility 14.app/Contents/MacOS/Waves AU Reg Utility" -s --log "$(HOME)/Library/Application Support/Waves Audio/Waves Central/Logs/AURegUtility.log"''', ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_SHELLS_DIR_V13)/Waves AU Reg Utility 13.app/Contents/MacOS/Waves AU Reg Utility" -s --log "$(HOME)/Library/Application Support/Waves Audio/Waves Central/Logs/AURegUtility.log"''', ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_SHELLS_DIR_V12)/Waves AU Reg Utility 12.app/Contents/MacOS/Waves AU Reg Utility" -s --log "$(HOME)/Library/Application Support/Waves Audio/Waves Central/Logs/AURegUtility.log"''', ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_SHELLS_DIR_V11)/Waves AU Reg Utility 11.app/Contents/MacOS/Waves AU Reg Utility" -s --log "$(HOME)/Library/Application Support/Waves Audio/Waves Central/Logs/AURegUtility.log"''', ignore_all_errors=True)

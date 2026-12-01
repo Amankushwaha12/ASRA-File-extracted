@@ -1,0 +1,299 @@
+--- !define
+
+--- !define_Mac
+
+__environment__:
+  - HOME
+
+NATIVE_INSTRUMENTS_SERVICE_CENTER_DIR: /Library/Application Support/Native Instruments/Service Center
+USER_CACHE_DIR: $(HOME)/Library/Caches/Waves Audio
+USER_WAVES_DIR: $(HOME)/Library/Application Support/Waves Audio
+USER_LAUNCH_AGENTS_DIR: $(HOME)/Library/LaunchAgents
+WAVES_CENTRAL_APP_DATA_DIR: $(USER_WAVES_DIR)/Waves Central
+WAVES_DIR: /Applications/Waves
+WAVES_DATA_DIR: $(WAVES_DIR)/Data
+WAVES_LICENSE_DIR: /Library/Application Support/Waves/Licenses
+WAVES_PREFERENCES_DIR: $(HOME)/Library/Preferences/Waves Preferences
+WAVES_PROGRAMDATA_DIR: /Library/Application Support/Waves
+WAVES_REWIRE_DIR: /Library/Application Support/Propellerhead Software/ReWire
+WAVES_SHARED_DIR: /Users/Shared/Waves
+WAVES_WPAPI_DIR: /Library/Audio/Plug-Ins/WPAPI
+WAVESHELL_AAX_DIR: /Library/Application Support/Avid/Audio/Plug-Ins
+WAVESHELL_AU_DIR: /Library/Audio/Plug-Ins/Components
+WAVESHELL_DAE_DIR: /Library/Application Support/Digidesign/Plug-Ins
+WAVESHELL_VST_DIR: /Library/Audio/Plug-Ins/VST
+WAVESHELL_VST3_DIR: /Library/Audio/Plug-Ins/VST3
+USER_LOGS_FOLDER: $(HOME)/Library/Logs/Waves Audio
+NUMBA_CACHE_FOLDER: $(HOME)/Library/Caches/numba
+--- !define_Win
+__environment__:
+  - HOMEPATH
+  - CommonProgramW6432
+  - ProgramW6432
+  - PUBLIC
+  - APPDATA
+  - LOCALAPPDATA
+  - CommonProgramFiles(x86)
+  - ProgramData
+  - ProgramFiles(x86)
+
+USER_CACHE_DIR: $(LOCALAPPDATA)\Waves Audio
+USER_WAVES_DIR: $(APPDATA)\Waves Audio
+WAVES_CENTRAL_APP_DATA_DIR:  $(APPDATA)\Waves Central
+WAVES_DIR:  $(ProgramFiles(x86))\Waves
+WAVES_DATA_DIR: $(WAVES_DIR)\Data
+WAVES_LICENSE_DIR: $(ProgramData)\Waves Audio\Licenses
+WAVES_PREFERENCES_DIR: $(APPDATA)\Waves Audio\Preferences
+WAVES_PROGRAMDATA_DIR: $(ProgramData)\Waves Audio
+WAVES_SHARED_DIR: $(PUBLIC)\Waves Audio
+WAVES_WPAPI_DIR: $(CommonProgramFiles(x86))\WPAPI
+WAVESHELL_AAX_DIR: $(CommonProgramW6432)\Avid\Audio\Plug-Ins
+WAVESHELL_DAE_DIR: $(ProgramFiles(x86))\Common Files\Digidesign\DAE\Plug-ins
+WAVESHELL_VST_DIR: $(ProgramW6432)\VSTPlugIns
+WAVESHELL_VST3_DIR: $(ProgramW6432)\Common Files\VST3
+NUMBA_CACHE_FOLDER: $(LOCALAPPDATA)\numba
+
+--- !define
+
+WAVES_CENTRAL_LOGS_DIR: $(WAVES_CENTRAL_APP_DATA_DIR)/Logs
+
+
+MAIN_DOIT_ITEMS:
+  - PREFIX_WAVES_DIR
+  - PREFIX_CENTRAL_APP_DATA_DIR
+  - PREFIX_CENTRAL_LOGS_DIR
+  - PREFIX_USER_WAVES_DIR
+  - PREFIX_WAVES_APP_DATA_DIR
+  - PREFIX_CACHE_DIR
+  - PREFIX_WAVESHELL_VST_DIR
+  - PREFIX_WAVESHELL_VST3_DIR
+  - PREFIX_WAVESHELL_AAX_DIR
+  - PREFIX_WAVES_WPAPI_DIR
+  - PREFIX_WAVES_PROGRAMDATA_DIR
+  - PREFIX_WAVES_LICENSES_DIR
+  - PREFIX_WAVES_PREFERENCES_DIR
+  - PREFIX_WAVES_SHARED_DIR
+  - PREFIX_WAVESHELL_AU_DIR
+  - PREFIX_WAVESHELL_DAE_DIR
+  - PREFIX_LAUNCH_AGENTS_PLIST
+  - PREFIX_WAVES_REWIRE_DIR
+  - PREFIX_NATIVE_INSTRUMENTS_PLIST
+  - PREFIX_NATIVE_INSTRUMENTS_SERVICE_CENTER_DIR
+  - PREFIX_SAMPLE_DIR
+  - PREFIX_USER_LOGS_FOLDER
+  - PREFIX_NUMBA_CACHE_FOLDER
+  # in catalina DOK cannot be written when running under sudo (Devendra,...)
+  # so there is no use in fixing it with prefix script that always runs as sudo
+  #- PREFIX_WAVES_INSTRUMENT_DATA_DIR
+
+--- !index
+
+PREFIX_WAVES_DIR:
+  name: Prefix $(WAVES_DIR)
+  actions:
+    doit:
+      - MakeDir(r"""$(WAVES_DIR)""",chowner=True)
+      - Chown(path=r"$(WAVES_DIR)", user_id=int(config_vars.get("ACTING_UID", -1)), group_id=int(config_vars.get("ACTING_GID", -1)), recursive=True)
+      - Chmod(r"""$(WAVES_DIR)""", "a+rwX", recursive=True)
+
+PREFIX_CENTRAL_APP_DATA_DIR:
+  name: Prefix $(WAVES_CENTRAL_APP_DATA_DIR)
+  actions:
+    doit:
+      - MakeDir(r"""$(WAVES_CENTRAL_APP_DATA_DIR)""", chowner=True)
+      - Chmod(r"""$(WAVES_CENTRAL_APP_DATA_DIR)""", "a+rwX", recursive=True)
+
+PREFIX_CENTRAL_LOGS_DIR:
+  name: Prefix $(WAVES_CENTRAL_LOGS_DIR)
+  actions:
+    doit:
+      - MakeDir(r"""$(WAVES_CENTRAL_LOGS_DIR)""", chowner=True)
+      - Chmod(r"""$(WAVES_CENTRAL_LOGS_DIR)""", "a+rwX", recursive=True)
+
+PREFIX_USER_WAVES_DIR:
+  name: Prefix $(USER_WAVES_DIR)
+  actions:
+    doit:
+      - MakeDir(r"""$(USER_WAVES_DIR)""", chowner=True)
+      - Chmod(r"""$(USER_WAVES_DIR)""", "a+rwX", recursive=True)
+
+PREFIX_CACHE_DIR:
+  name: Prefix $(USER_CACHE_DIR)
+  actions:
+    doit:
+      - MakeDir(r"""$(USER_CACHE_DIR)""", chowner=True)
+      - Chown(path=r"""$(USER_CACHE_DIR)""", user_id=int(config_vars.get("ACTING_UID", -1)), group_id=int(config_vars.get("ACTING_GID", -1)), recursive=True)
+      - Chmod(r"""$(USER_CACHE_DIR)""", "a+rwX", recursive=True)
+
+PREFIX_WAVESHELL_AU_DIR:
+  name: Prefix $(WAVESHELL_AU_DIR)
+  Mac:
+    actions:
+      doit:
+        - MakeDir(r"""$(WAVESHELL_AU_DIR)""")
+        - Chmod(r"""$(WAVESHELL_AU_DIR)""", "a+rwX", recursive=False, ignore_if_not_exist=True)
+        - Glober(r"""$(WAVESHELL_AU_DIR)/WaveShell*.component""", Chown, "path", user_id=int(config_vars.get("ACTING_UID", -1)), group_id=int(config_vars.get("ACTING_GID", -1)), recursive=True)
+        - Glober(r"""$(WAVESHELL_AU_DIR)/WaveShell*.component""", Chmod, None, "a+rwX", recursive=True)
+
+PREFIX_WAVESHELL_DAE_DIR:
+  name: Prefix $(WAVESHELL_DAE_DIR)
+  Mac:
+    actions:
+      doit:
+        - Chmod(r"""$(WAVESHELL_DAE_DIR)""", "a+rwX", recursive=False, ignore_if_not_exist=True)
+        - Glober(r"""$(WAVESHELL_DAE_DIR)/WaveShell*.dpm""", Chown, "path", user_id=int(config_vars.get("ACTING_UID", -1)), group_id=int(config_vars.get("ACTING_GID", -1)), recursive=True)
+        - Glober(r"""$(WAVESHELL_DAE_DIR)/WaveShell*.dpm""", Chmod, None, "a+rwX", recursive=True)
+
+PREFIX_WAVESHELL_VST_DIR:
+  name: Prefix $(WAVESHELL_VST_DIR)
+  actions:
+    doit:
+      - MakeDir(r"""$(WAVESHELL_VST_DIR)""")
+      - Chmod(r"""$(WAVESHELL_VST_DIR)""", "a+rwX", recursive=False, ignore_if_not_exist=True)
+  Mac:
+    actions:
+      doit:
+        - Glober(r"""$(WAVESHELL_VST_DIR)/WaveShell*.vst""", Chown, "path", user_id=int(config_vars.get("ACTING_UID", -1)), group_id=int(config_vars.get("ACTING_GID", -1)), recursive=True)
+        - Glober(r"""$(WAVESHELL_VST_DIR)/WaveShell*.vst""", Chmod, None, "a+rwX", recursive=True)
+        - Glober(r"""$(WAVESHELL_VST_DIR)/Waves StudioRack for OBS.vst""", Chown, "path", user_id=int(config_vars.get("ACTING_UID", -1)), group_id=int(config_vars.get("ACTING_GID", -1)), recursive=True)
+        - Glober(r"""$(WAVESHELL_VST_DIR)/Waves StudioRack for OBS.vst""", Chmod, None, "a+rwX", recursive=True)
+  Win:
+    actions:
+      doit:
+        - Chmod(r"""$(WAVESHELL_VST_DIR)""", "a+rwX", recursive=False, ignore_if_not_exist=True)
+        - Glober(r"""$(WAVESHELL_VST_DIR)\Waves StudioRack for OBS.vst""", Chmod, None, "a+rwX", recursive=True)
+
+PREFIX_WAVESHELL_VST3_DIR:
+  name: Prefix $(WAVESHELL_VST3_DIR)
+  actions:
+    doit:
+      - MakeDir(r"""$(WAVESHELL_VST3_DIR)""")
+      - Chmod(r"""$(WAVESHELL_VST3_DIR)""", "a+rwX", recursive=False, ignore_if_not_exist=True)
+  Mac:
+    actions:
+      doit:
+        - Glober(r"""$(WAVESHELL_VST3_DIR)/WaveShell*.vst3""", Chown, "path", user_id=int(config_vars.get("ACTING_UID", -1)), group_id=int(config_vars.get("ACTING_GID", -1)), recursive=True)
+        - Glober(r"""$(WAVESHELL_VST3_DIR)/WaveShell*.vst3""", Chmod, None, "a+rwX", recursive=True)
+
+PREFIX_WAVESHELL_AAX_DIR:
+  name: Prefix $(WAVESHELL_AAX_DIR)
+  actions:
+    doit:
+      - MakeDir(r"""$(WAVESHELL_AAX_DIR)""")
+      - Chmod(r"""$(WAVESHELL_AAX_DIR)""", "a+rwX", recursive=False, ignore_if_not_exist=True)
+  Mac:
+    actions:
+      doit:
+        - Glober(r"""$(WAVESHELL_AAX_DIR)/WaveShell*.aaxplugin""", Chown, "path", user_id=int(config_vars.get("ACTING_UID", -1)), group_id=int(config_vars.get("ACTING_GID", -1)), recursive=True)
+        - Glober(r"""$(WAVESHELL_AAX_DIR)/WaveShell*.aaxplugin""", Chmod, None, "a+rwX", recursive=True)
+
+PREFIX_WAVES_WPAPI_DIR:
+  name: Prefix $(WAVES_WPAPI_DIR)
+  actions:
+    doit:
+      - MakeDir(r"""$(WAVES_WPAPI_DIR)""",chowner=True)
+      - Chmod(r"""$(WAVES_WPAPI_DIR)""", "a+rwX", recursive=False)
+  Mac:
+    actions:
+      doit:
+        - Glober(r"""$(WAVES_WPAPI_DIR)/WaveShell*.bundle""", Chown, "path", user_id=int(config_vars.get("ACTING_UID", -1)), group_id=int(config_vars.get("ACTING_GID", -1)), recursive=True)
+        - Glober(r"""$(WAVES_WPAPI_DIR)/WaveShell*.bundle""", Chmod, None, "a+rwX", recursive=True)
+
+PREFIX_WAVES_PROGRAMDATA_DIR:
+  name: Prefix $(WAVES_PROGRAMDATA_DIR)
+  actions:
+    doit:
+      - MakeDir(r"""$(WAVES_PROGRAMDATA_DIR)""", chowner=True)
+      - Chown(path=r"""$(WAVES_PROGRAMDATA_DIR)""", user_id=int(config_vars.get("ACTING_UID", -1)), group_id=int(config_vars.get("ACTING_GID", -1)), ignore_all_errors=True, recursive=True)
+      - Chmod(r"""$(WAVES_PROGRAMDATA_DIR)""", "a+rwX", recursive=True)
+
+PREFIX_WAVES_LICENSES_DIR:
+  name: Prefix $(WAVES_LICENSE_DIR)
+  actions:
+    doit:
+      - MakeDir(r"""$(WAVES_LICENSE_DIR)""",chowner=True)
+      - Chmod(r"""$(WAVES_LICENSE_DIR)""", "a+rwX", recursive=True)
+
+PREFIX_WAVES_PREFERENCES_DIR:
+  name: Prefix $(WAVES_PREFERENCES_DIR)
+  actions:
+    doit:
+      - Chmod(r"""$(WAVES_PREFERENCES_DIR)""", "a+rwX", recursive=True, ignore_if_not_exist=True)
+
+PREFIX_WAVES_SHARED_DIR:
+  name: Prefix $(WAVES_SHARED_DIR)
+  actions:
+    doit:
+      - MakeDir(r"""$(WAVES_SHARED_DIR)""")
+      - Chmod(r"""$(WAVES_SHARED_DIR)""", "a+rwX", recursive=True)
+
+PREFIX_WAVES_REWIRE_DIR:
+  name: Prefix $(WAVES_REWIRE_DIR)
+  Mac:
+    actions:
+      doit:
+        - MakeDir(r"""$(WAVES_REWIRE_DIR)""")
+        - Chmod(r"""$(WAVES_REWIRE_DIR)""", "a+rwX", recursive=False,ignore_if_not_exist=True)
+        - Chown(path=r"""$(WAVES_REWIRE_DIR)/ReWire.bundle""", user_id=int(config_vars.get("ACTING_UID", -1)), group_id=int(config_vars.get("ACTING_GID", -1)), ignore_all_errors=True, recursive=True)
+        - Chown(path=r"""$(WAVES_REWIRE_DIR)/WavesReWireDevice.bundle""", user_id=int(config_vars.get("ACTING_UID", -1)), group_id=int(config_vars.get("ACTING_GID", -1)), ignore_all_errors=True, recursive=True)
+        - Chmod(r"""$(WAVES_REWIRE_DIR)/ReWire.bundle""", "a+rwX", recursive=True,ignore_if_not_exist=True)
+        - Chmod(r"""$(WAVES_REWIRE_DIR)/WavesReWireDevice.bundle""", "a+rwX", recursive=True, ignore_if_not_exist=True)
+
+PREFIX_NATIVE_INSTRUMENTS_PLIST:
+  name: Prefix Native Instruments .plist files on Mac
+  Mac:
+    actions:
+      doit:
+        - Glober(r"""/Library/Preferences/com.native-instruments.Waves-*.plist""", Chown, "path", user_id=int(config_vars.get("ACTING_UID", -1)), group_id=int(config_vars.get("ACTING_GID", -1)))
+        - Glober(r"""/Library/Preferences/com.native-instruments.Waves-*.plist""", Chmod, None, "a+rwX")
+
+PREFIX_NATIVE_INSTRUMENTS_SERVICE_CENTER_DIR:
+  name: Prefix $(NATIVE_INSTRUMENTS_SERVICE_CENTER_DIR)
+  Mac:
+    actions:
+      doit:
+        - MakeDir(r"""$(NATIVE_INSTRUMENTS_SERVICE_CENTER_DIR)""")
+        - Chmod(r"""$(NATIVE_INSTRUMENTS_SERVICE_CENTER_DIR)""", "a+rwX", recursive=False,ignore_if_not_exist=True)
+        - Glober(r"""$(NATIVE_INSTRUMENTS_SERVICE_CENTER_DIR)/Waves-*""", Chown, "path", user_id=int(config_vars.get("ACTING_UID", -1)), group_id=int(config_vars.get("ACTING_GID", -1)))
+        - Glober(r"""$(NATIVE_INSTRUMENTS_SERVICE_CENTER_DIR)/Waves-*""", Chmod, None, "a+rw")
+
+PREFIX_WAVES_INSTRUMENTS_DIR:
+  name: Prefix $(WAVES_INSTRUMENTS_DIR)
+  actions:
+    doit:
+      - MakeDir(r"""$(WAVES_INSTRUMENTS_DIR)""")
+      - Chmod(r"""$(WAVES_INSTRUMENTS_DIR)""", "a+rwX", recursive=True)
+
+PREFIX_LAUNCH_AGENTS_PLIST:
+  name: Fix files in $(HOME)/Library/LaunchAgents
+  Mac:
+    actions:
+      doit:
+        - Chown(path=r"""$(USER_LAUNCH_AGENTS_DIR)""", user_id=int(config_vars.get("ACTING_UID", -1)), group_id=int(config_vars.get("ACTING_GID", -1)), ignore_all_errors=True, recursive=False)
+        - Chmod(r"""$(USER_LAUNCH_AGENTS_DIR)""", "u+rwX", recursive=False, ignore_all_errors=True)
+        - Chmod(r"""$(USER_LAUNCH_AGENTS_DIR)""", "go+rX", recursive=False, ignore_all_errors=True)
+        - Chown(path=r"$(USER_LAUNCH_AGENTS_DIR)/com.WavesAudio.SoundGridStudioSilent.plist", user_id=int(config_vars.get("ACTING_UID", -1)), group_id=int(config_vars.get("ACTING_GID", -1)), ignore_all_errors=True)
+        - Chmod(r"""$(USER_LAUNCH_AGENTS_DIR)/com.WavesAudio.SoundGridStudioSilent.plist""", "u+rw", ignore_all_errors=True)
+        - Chmod(r"""$(USER_LAUNCH_AGENTS_DIR)/com.WavesAudio.SoundGridStudioSilent.plist""", "go+r", ignore_all_errors=True)
+
+PREFIX_SAMPLE_DIR:
+  name: :Prefix $(WAVES_INSTRUMENT_DATA_DIR)
+  actions:
+    doit:
+      - If(IsEq(r"""$(CHECK_WAVES_INSTRUMENT_DATA_DIR)""",'yes'), if_true=MakeDir(r"""$(WAVES_INSTRUMENT_DATA_DIR)"""))
+
+PREFIX_USER_LOGS_FOLDER:
+  name: Prefix $(USER_LOGS_FOLDER) to read write all
+  Mac:
+    actions:
+      doit:
+        - Chown(path=r"""$(USER_LOGS_FOLDER)""", user_id=int(config_vars.get("ACTING_UID", -1)), group_id=int(config_vars.get("ACTING_GID", -1)), ignore_all_errors=True, recursive=False)
+        - Chmod(r"""$(USER_LOGS_FOLDER)""", "go+rX", recursive=False, ignore_if_not_exist=True)
+        - Chmod(r"""$(USER_LOGS_FOLDER)""", "u+rwX", recursive=False, ignore_if_not_exist=True)
+
+PREFIX_NUMBA_CACHE_FOLDER:
+  name: Prefix $(NUMBA_CACHE_FOLDER) to read write all
+  actions:
+    doit:
+      - Chown(path=r"""$(NUMBA_CACHE_FOLDER)""", user_id=int(config_vars.get("ACTING_UID", -1)), group_id=int(config_vars.get("ACTING_GID", -1)), ignore_all_errors=True, recursive=True)
+      - Chmod(r"""$(NUMBA_CACHE_FOLDER)""", "a+rwX", recursive=True, ignore_if_not_exist=True)

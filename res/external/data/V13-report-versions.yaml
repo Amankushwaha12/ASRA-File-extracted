@@ -1,0 +1,33 @@
+--- !define
+
+__include__:
+    - V13.yaml
+    -
+        url:  $(BASE_LINKS_URL)/admin/$(REPO_NAME)_repo_rev.yaml$(REPO_REV_EXT)
+        copy: $(LOCAL_REPO_BOOKKEEPING_DIR)/$(REPO_NAME)_repo_rev.yaml
+
+__ifdef__(SHORT_INDEX_URL):
+    __include__:
+        url: $(SHORT_INDEX_URL)
+        checksum: $(SHORT_INDEX_CHECKSUM)
+        copy:
+            - $(LOCAL_REPO_BOOKKEEPING_DIR)/short-index.yaml
+            - $(SITE_REPO_BOOKKEEPING_DIR)/short-index.yaml
+
+__ifndef__(SHORT_INDEX_URL):
+    __include__:
+        url: $(INDEX_URL)
+        checksum: $(INDEX_CHECKSUM)
+        copy:
+            - $(LOCAL_REPO_BOOKKEEPING_DIR)/index.yaml
+            - $(SITE_REPO_BOOKKEEPING_DIR)/index.yaml
+
+__include_if_exist__: $(SITE_REQUIRE_FILE_PATH)
+
+CHECK_BINARIES_VERSIONS: yes
+MAIN_IGNORED_TARGETS:
+    - 3b717287-aa1e-48f8-833f-ce3261c53f01  # UNINSTALL_AS_APPLICATION
+    - dae7bc2a-a257-440f-8ca7-f5ce1d999329  # UNINSTALL_AS_PLUGIN
+
+
+OUTPUT_FORMAT: json

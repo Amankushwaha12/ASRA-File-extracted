@@ -1,0 +1,11 @@
+--- !define
+
+LOCAL_SYNC_DIR: $(USER_CACHE_DIR)
+SITE_REPO_BOOKKEEPING_DIR: $(USER_CACHE_DIR)/$(REPO_NAME)/bookkeeping
+
+__include__:
+    - V10.yaml
+    - V10-online-common.yaml
+
+PARALLEL_SYNC: 8
+DIRECT_SYNC_INSTRUMENT_DATA: no

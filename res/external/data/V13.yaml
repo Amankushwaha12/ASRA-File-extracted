@@ -1,0 +1,40 @@
+--- !define
+
+REPO_NAME: V13
+
+
+__ifndef__(REPO_REV_EXT):
+    REPO_REV_EXT: ""
+
+--- !define_Win
+
+VENDOR_DIR_NAME: Waves Audio/Central
+__environment__:
+    - ProgramFiles
+    - ProgramFiles(x86)
+    - ProgramData
+    - PYTHONIOENCODING
+
+
+--- !define_Mac
+
+VENDOR_DIR_NAME: Waves/Central
+__environment__:
+    - PYTHONIOENCODING
+
+--- !define
+__environment__:
+    - VENDOR_NAME
+    - APPLICATION_NAME
+
+CONFIG_VARS_FOR_ERROR_REPORT: !+=
+    - CENTRAL_VERSION
+
+# used to fix issue in require.yaml where some 'require_by' fields
+# contained wrong information
+SHOULD_NOT_BE_REQUIRED_BY: (Plugin\d+_\d+_Root_\d+_\d+_IID)|(GTR(_Internals|_Stomps|Solo_Stomps)_IID)
+
+
+--- !define_if_not_exist
+VENDOR_NAME: "Waves Audio"
+APPLICATION_NAME: "Waves Central"

@@ -1,0 +1,14 @@
+--- !define
+
+MAIN_DOIT_ITEMS:
+
+  - CREATE_FILES
+
+--- !index
+
+CREATE_FILES:
+  name: creating new files
+  actions:
+    doit:
+      - Touch(r"""$(USER_CACHE_DIR)/test1""")
+      - Touch(r"""$(USER_CACHE_DIR)/test2""")

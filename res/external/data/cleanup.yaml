@@ -1,0 +1,545 @@
+--- !define_Mac
+
+__environment__:
+  - HOME
+
+#TBD:
+# need to clarify:  /Library/Preferences/com.native-instruments.Waves-*
+WAVES_DIR: /Applications/Waves
+
+WAVES_PROGRAMDATA_DIR: '/Library/Application Support/Waves'
+WAVESLOCALCLIENT_PATH: $(WAVES_PROGRAMDATA_DIR)/WavesLocalServer/WavesLocalServer.bundle/Contents/MacOS/WavesLocalClient
+USER_CACHE_DIR: $(HOME)/Library/Caches/Waves Audio  #not found on index
+USER_WAVES_DIR: $(HOME)/Library/Application Support/Waves Audio #not found on index
+WAVES_CACHE_DIR: $(HOME)/Library/Caches/Waves
+USER_LOGS_FOLDER: $(HOME)/Library/Logs/Waves Audio
+WAVES_SHARED_FOLDER: /Users/Shared/Waves
+
+## WAVES_DATA SUB DIRS
+REWIRE_DIR:     $(WAVES_DIR)/ReWire
+WAVES_SOUNDGRID_FOR_VENUE_DIR:     '$(WAVES_DIR)/SoundGrid for Venue'
+
+WAVES_SOUNDGRID_STUDIO_DIR:    '$(WAVES_DIR)/SoundGrid Studio'
+WAVES_EMOTION_LV1_DIR:          '$(WAVES_DIR)/eMotion LV1'
+WAVES_SUPERRACK_DIR:            '$(WAVES_DIR)/SuperRack'
+WAVES_SOUNDGRID_DIR:            '$(WAVES_DIR)/SoundGrid'
+WAVES_MULTIRACK_DIR:            '$(WAVES_DIR)/MultiRack'
+WAVES_SOUNDGRID_QREC_DIR:       '$(WAVES_DIR)/SoundGrid QRec'
+WAVES_COSMOS_DIR:               '$(WAVES_DIR)/COSMOS'
+WAVES_ILLUGEN_DIR:              '$(WAVES_DIR)/Illugen'
+WAVES_DATA_DIR:                 '$(WAVES_DIR)/Data'
+
+
+WAVES_PREFERENCES_DIR: $(HOME)/Library/Preferences/Waves Preferences
+
+#WAVESHELL DIRS
+WAVES_WPAPI_DIR: /Library/Audio/Plug-Ins/WPAPI
+WAVESHELL_AAX_DIR: /Library/Application Support/Avid/Audio/Plug-Ins
+MACOS_WAVESHELL_AU_DIR: /Library/Audio/Plug-Ins/Components
+MACOS_WAVESHELL_VST_DIR: /Library/Audio/Plug-Ins/VST
+MACOS_WAVESHELL_VST3_DIR: /Library/Audio/Plug-Ins/VST3
+
+#NI related
+NATIVE_INSTRUMENTS_DIR: /Library/Application Support/Native Instruments/Service Center
+
+SOUNDGRID_UNINSTALLER_PARENT_DIR: $(WAVES_SOUNDGRID_DIR)/Utilities/SoundGrid Driver Uninstaller.app/Contents/MacOS/
+SOUNDGRID_UNINSTALLER_FILE: $(SOUNDGRID_UNINSTALLER_PARENT_DIR)/SoundGridDriverUninstaller.py
+#TBD
+--- !define_Win
+__environment__:
+  - HOMEPATH
+  - CommonProgramW6432
+  - PUBLIC
+  - APPDATA
+  - LOCALAPPDATA
+  - CommonProgramFiles(x86)
+  - ProgramData
+  - ProgramFiles(x86)
+  - ProgramW6432
+
+#Indirects dirs:
+WAVES_DIR: $(ProgramFiles(x86))\Waves
+
+WAVES_PROGRAMDATA_DIR: $(ProgramData)\Waves Audio
+WAVESLOCALCLIENT_PATH: $(WAVES_PROGRAMDATA_DIR)\WavesLocalServer\WavesLocalServer.bundle\Contents\Win64\WavesLocalClient.exe
+WAVESLOCALCLIENT_OLD_PATH: $(WAVES_PROGRAMDATA_DIR)\Waves Local Server\WavesLocalServer.bundle\Contents\Win64\WavesLocalClient.exe
+USER_CACHE_DIR: $(APPDATA)\Waves Audio\Caches
+USER_WAVES_DIR: $(APPDATA)\Waves Audio
+WAVES_LOCAL_USER_WAVES_DIR : $(LOCALAPPDATA)\Waves Audio
+WAVES_LOCAL_TEMP_WAVES_DIR: $(LOCALAPPDATA)\Temp\Waves
+WAVES_SHARED_FOLDER: $(PUBLIC)\Waves Audio
+
+## WAVES_DATA SUB DIRS
+REWIRE_DIR:     $(WAVES_DIR)/ReWire
+WAVES_SOUNDGRID_FOR_VENUE_DIR:     $(WAVES_DIR)\SoundGrid for Venue
+
+WAVES_SOUNDGRID_STUDIO_DIR:    $(WAVES_DIR)\SoundGrid Studio
+WAVES_SOUND_GRID_WAVES_SUPERRACK_DIR: $(WAVES_DIR)\SuperRack SoundGrid
+WAVES_EMOTION_LV1_DIR:          $(WAVES_DIR)\eMotion LV1
+WAVES_NDI_DIR:                  $(WAVES_DIR)\NDI
+WAVES_SUPERRACK_DIR:            $(WAVES_DIR)\SuperRack
+WAVES_SOUNDGRID_DIR:            $(WAVES_DIR)\SoundGrid
+WAVES_MULTIRACK_DIR:            $(WAVES_DIR)\MultiRack
+WAVES_SOUNDGRID_QREC_DIR:       $(WAVES_DIR)\SoundGrid QRec
+WAVES_COSMOS_DIR:               $(WAVES_DIR)\COSMOS
+WAVES_ILLUGEN_DIR:              $(WAVES_DIR)\Illugen
+WAVES_DATA_DIR:                 $(WAVES_DIR)\Data
+
+
+WAVES_PREFERENCES_DIR: $(APPDATA)\Waves Audio\Preferences
+
+#waveShells (x86 for 32 bit shells  - r)
+WIN_WAVESHELL_VST_X86_DIR: $(ProgramFiles(x86))\VSTPlugIns
+WIN_WAVESHELL_VST_X64_DIR: $(ProgramW6432)\VSTPlugIns
+WIN_WAVESHELL_VST3_X86_DIR: $(ProgramFiles(x86))\Common Files\VST3
+WIN_WAVESHELL_VST3_X64_DIR: $(ProgramW6432)\Common Files\VST3
+WIN_WAVESHELL_DAE_X86_DIR: $(ProgramFiles(x86))\Common Files\Digidesign\DAE\Plug-ins
+WIN_WAVESHELL_DAE_X64_DIR: $(ProgramW6432)\Common Files\Digidesign\DAE\Plug-ins
+WAVESHELL_AAX_DIR: $(CommonProgramW6432)\Avid\Audio\Plug-Ins
+WAVES_WPAPI_DIR: $(CommonProgramFiles(x86))\WPAPI
+
+TASKKILL_PATH: taskkill.exe
+
+#NI related
+NATIVE_INSTRUMENTS_DIR: $(CommonProgramW6432)\Native Instruments\Service Center
+
+SOUNDGRID_UNINSTALLER_PARENT_DIR: $(WAVES_SOUNDGRID_DIR)\Driver Control Panel\
+
+WIN_STARTUP_DIR: $(ProgramData)\Microsoft\Windows\Start Menu\Programs\StartUp
+
+
+
+--- !define
+
+MAIN_DOIT_ITEMS:
+  - STOP_COSMOS_SERVER
+  - STOP_WAVES_PLUGINS_SERVER
+  - STOP_WAVES_LOCAL_SERVER
+  - CLEAN_WAVES_PROGRAMDATA_DIR
+  - CLEAN_USER_CACHE_DIR
+  - CLEAN_WAVES_CACHE_DIR
+  - CLEAN_REWIRE_DIR
+  - CLEAN_WAVES_SOUNDGRID_FOR_VENUE_DIR
+  - CLEAN_SHELLS_DIR
+  - CLEAN_PLUGINS_DIR
+  - CLEAN_WAVES_SESSION_FILES
+  - CLEAN_WAVES_APPLICATIONS_DIR
+  - CLEAN_WAVES_SOUNDGRID_STUDIO_DIR
+  - CLEAN_WAVES_EMOTION_LV1_DIR
+  - CLEAN_WAVES_NDI_DIR
+  - CLEAN_WAVES_SUPERRACK_DIR
+  - CLEAN_WAVES_MULTIRACK_DIR
+  - CLEAN_WAVES_SOUNDGRID_QREC_DIR
+  - CLEAN_WAVES_COSMOS_DIR
+  - CLEAN_WAVES_DATA_DIR
+  - CLEAN_WAVES_PREFERENCES_DIR
+  - CLEAN_WAVES_LOCAL_SERVER_DIR
+  - CLEAN_WAVES_LOCAL_USER_WAVES_DIR
+  - CLEAN_USER_WAVES_DIR
+  - CLEAN_WAVES_WPAPI_DIR
+  - CLEAN_WAVESHELL_AAX_DIR
+  - CLEAN_MACOS_WAVESHELL_AU_DIR
+  - CLEAN_WAVESHELL_VST_DIR
+  - CLEAN_WAVESHELL_VST3_DIR
+  - CLEAN_WIN_WAVESHELL_DAE_DIR
+  - CLEAN_NATIVE_INSTRUMENTS_DIR
+  - CLEAN_WAVES_ILLUGEN_DIR
+  - CLEAN_WAVES_SOUNDGRID_DIR
+  - CLEAN_NI_PLIST_FILES
+  - CLEAN_WIN_STARTUP_DIR
+  - CLEAN_WIN_DESKTOP_DIR
+  - CLEAN_LAUNCH_AGENTS_DIR
+  - CLEAN_COSMOS_FILES
+  - CLEAN_SOUNDGRID_RELATED_FILES
+  - CLEAN_PRO_TOOLS_CACHES
+
+--- !index
+
+## all locations should be handled the same except:
+# sub dirs of 'applications/waves' - can be glober to shorten the number of locations - for example plugins v*
+
+STOP_COSMOS_SERVER:
+  name: Shutting down COSMOS
+  Mac:
+    actions:
+      doit:
+        - ShellCommand(r'''launchctl unload "$(HOME)/Library/LaunchAgents/com.WavesAudio.Cosmos.plist"''', ignore_all_errors=True)
+        - ShellCommand(r"""killall COSMOS""", message="Closing COSMOS", ignore_all_errors=True) # make sure it's dead, calling KillProcess leaves zombie
+  Win:
+    actions:
+      doit:
+        - ShellCommand(r'''"$(TASKKILL_PATH)" /im "COSMOS.exe" /t /f''', message="Closing COSMOS", ignore_all_errors=True)
+        - ShellCommand(r'''"$(TASKKILL_PATH)" /im "Application.NDI.Remote.x64.exe" /t /f''', message="Closing NDI.Remote", ignore_all_errors=True)
+
+STOP_WAVES_PLUGINS_SERVER:
+  name: Shutting down WavesPluginServers
+  Mac:
+    actions:
+      doit:
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)/WavesPluginServer/WavesPluginServerV13.1.bundle/Contents/MacOS/WavesPluginClient" wps.shutdown''', message="Stop WavesPluginServer V13.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)/WavesPluginServer/WavesPluginServerV14.1.bundle/Contents/MacOS/WavesPluginClient" wps.shutdown''', message="Stop WavesPluginServer V14.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)/WavesPluginServer/WavesPluginServerV14.2.bundle/Contents/MacOS/WavesPluginClient" wps.shutdown''', message="Stop WavesPluginServer V14.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)/WavesPluginServer/WavesPluginServerV15.1.bundle/Contents/MacOS/WavesPluginClient" wps.shutdown''', message="Stop WavesPluginServer V15.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)/WavesPluginServer/WavesPluginServerV15.2.bundle/Contents/MacOS/WavesPluginClient" wps.shutdown''', message="Stop WavesPluginServer V15.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)/WavesPluginServer/WavesPluginServerV16.1.bundle/Contents/MacOS/WavesPluginClient" wps.shutdown''', message="Stop WavesPluginServer V16.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)/WavesPluginServer/WavesPluginServerV16.2.bundle/Contents/MacOS/WavesPluginClient" wps.shutdown''', message="Stop WavesPluginServer V16.2", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)/WavesPluginServer/WavesPluginServerV17.1.bundle/Contents/MacOS/WavesPluginClient" wps.shutdown''', message="Stop WavesPluginServer V17.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)/WavesPluginServer/WavesPluginServerV17.2.bundle/Contents/MacOS/WavesPluginClient" wps.shutdown''', message="Stop WavesPluginServer V17.2", ignore_all_errors=True)
+
+  Win:
+    actions:
+      doit:
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)\WavesPluginServer\WavesPluginServerV13.1.bundle\Contents\Win64\WavesPluginClient.exe" wps.shutdown''', message="Stop WavesPluginServer V13.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)\WavesPluginServer\WavesPluginServerV14.1.bundle\Contents\Win64\WavesPluginClient.exe" wps.shutdown''', message="Stop WavesPluginServer V14.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)\WavesPluginServer\WavesPluginServerV14.2.bundle\Contents\Win64\WavesPluginClient.exe" wps.shutdown''', message="Stop WavesPluginServer V14.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)\WavesPluginServer\WavesPluginServerV15.1.bundle\Contents\Win64\WavesPluginClient.exe" wps.shutdown''', message="Stop WavesPluginServer V15.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)\WavesPluginServer\WavesPluginServerV15.2.bundle\Contents\Win64\WavesPluginClient.exe" wps.shutdown''', message="Stop WavesPluginServer V15.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)\WavesPluginServer\WavesPluginServerV16.1.bundle\Contents\Win64\WavesPluginClient.exe" wps.shutdown''', message="Stop WavesPluginServer V16.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)\WavesPluginServer\WavesPluginServerV16.2.bundle\Contents\Win64\WavesPluginClient.exe" wps.shutdown''', message="Stop WavesPluginServer V16.2", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)\WavesPluginServer\WavesPluginServerV17.1.bundle\Contents\Win64\WavesPluginClient.exe" wps.shutdown''', message="Stop WavesPluginServer V17.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)\WavesPluginServer\WavesPluginServerV17.2.bundle\Contents\Win64\WavesPluginClient.exe" wps.shutdown''', message="Stop WavesPluginServer V17.2", ignore_all_errors=True)
+
+
+STOP_WAVES_LOCAL_SERVER:
+  name: Shutdown pivot
+  Mac:
+    actions:
+      doit:
+        - ShellCommand(r'''"$(WAVESLOCALCLIENT_PATH)" wls.shutdown''',suspend=5, message="Stop Waves Local Server", ignore_all_errors=True)
+  Win:
+    actions:
+      doit:
+        - ShellCommand(r'''"$(WAVESLOCALCLIENT_OLD_PATH)" wpivot.shutdown''',suspend=5, message="Stop Waves Local Server", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVESLOCALCLIENT_PATH)" wls.shutdown''',suspend=5, message="Stop Waves Local Server", ignore_all_errors=True)
+
+CLEAN_WAVES_PROGRAMDATA_DIR:
+  name: Clean main waves dir
+  Mac:
+    actions:
+      doit:
+        - Glober(r"""$(WAVES_PROGRAMDATA_DIR)/*""",RmFileOrDir,"path",excludes=["Redis*", "Modules*"])
+        - Glober(r"""$(WAVES_PROGRAMDATA_DIR)/Modules/*""",RmFileOrDir,"path",excludes=["WavesLicenseEngine*"])
+  Win:
+    actions:
+      doit:
+        - Glober(r"""$(WAVES_PROGRAMDATA_DIR)/*""",RmFileOrDir,"path",excludes=["Redis*", "Modules*"])
+        - Glober(r"""$(WAVES_PROGRAMDATA_DIR)\Modules/*""",RmFileOrDir,"path",excludes=["WavesLicenseEngine*"])
+
+CLEAN_USER_CACHE_DIR:
+  name: Clean $(USER_CACHE_DIR)
+  actions:
+    doit:
+      - RmFileOrDir(r"$(USER_CACHE_DIR)")
+
+CLEAN_WAVES_CACHE_DIR:
+  name: Clean waves cache dir
+  Mac:
+    actions:
+      doit:
+        - Glober(r"""$(WAVES_CACHE_DIR)/*""",RmFileOrDir,"path",excludes=["Temp*"])
+        - Glober(r"""$(WAVES_CACHE_DIR)/Temp/*""",RmFileOrDir,"path",excludes=["Waves*"],ignore_all_errors=True)
+  Win:
+    actions:
+      doit:
+        - Glober(r"""$(WAVES_LOCAL_TEMP_WAVES_DIR)\*""",RmFileOrDir,"path",excludes=["SyncVxCapturedAudio*"],ignore_all_errors=True)
+
+CLEAN_REWIRE_DIR:
+  name: Clean $(REWIRE_DIR)
+  actions:
+    doit:
+      - RmFileOrDir(r"$(REWIRE_DIR)")
+
+CLEAN_WAVES_SOUNDGRID_FOR_VENUE_DIR:
+  name: Clean $(WAVES_SOUNDGRID_FOR_VENUE_DIR)
+  actions:
+    doit:
+      - RmFileOrDir(r"$(WAVES_SOUNDGRID_FOR_VENUE_DIR)")
+
+CLEAN_SHELLS_DIR:
+  name: Clean $(WAVES_DIR)/WaveShells
+  actions:
+    doit:
+      - Glober(r"""$(WAVES_DIR)/WaveShells V*""",RmFileOrDir,"path")
+
+CLEAN_PLUGINS_DIR:
+  name: Clean $(WAVES_DIR)/Plug-Ins
+  actions:
+    doit:
+      - Glober(r"""$(WAVES_DIR)/Plug-Ins V*""",RmFileOrDir,"path")
+      - Glober(r"""$(WAVES_DIR)/Unused Plug-Ins V*""",RmFileOrDir,"path")
+
+CLEAN_WAVES_APPLICATIONS_DIR:
+  name: Clean $(WAVES_DIR)/Applications
+  actions:
+    doit:
+      - Glober(r"""$(WAVES_DIR)/Applications V*""",RmFileOrDir,"path")
+      - RmFileOrDir(r"""$(WAVES_DIR)/Applications""", ignore_all_errors=True)
+
+CLEAN_WAVES_SOUNDGRID_STUDIO_DIR:
+  name: Clean $(WAVES_SOUNDGRID_STUDIO_DIR)
+  actions:
+    doit:
+      - RmFileOrDir(r"$(WAVES_SOUNDGRID_STUDIO_DIR)")
+
+CLEAN_WAVES_EMOTION_LV1_DIR:
+  name: Clean $(WAVES_EMOTION_LV1_DIR)
+  actions:
+    doit:
+      - Glober(r"$(WAVES_EMOTION_LV1_DIR)*",RmFileOrDir,"path")
+
+CLEAN_WAVES_SUPERRACK_DIR:
+  name: Clean $(WAVES_SUPERRACK_DIR)
+  actions:
+    doit:
+      - Glober(r"$(WAVES_SUPERRACK_DIR)*",RmFileOrDir,"path")
+
+CLEAN_WAVES_MULTIRACK_DIR:
+  name: Clean $(WAVES_MULTIRACK_DIR)
+  actions:
+    doit:
+      - RmFileOrDir(r"$(WAVES_MULTIRACK_DIR)")
+
+CLEAN_WAVES_SOUNDGRID_QREC_DIR:
+  name: Clean $(WAVES_SOUNDGRID_QREC_DIR)
+  actions:
+    doit:
+      - RmFileOrDir(r"$(WAVES_SOUNDGRID_QREC_DIR)")
+
+CLEAN_WAVES_COSMOS_DIR:
+  name: Clean $(WAVES_COSMOS_DIR)
+  actions:
+    doit:
+      - RmFileOrDir(r"$(WAVES_COSMOS_DIR)")
+
+CLEAN_WAVES_DATA_DIR:
+  name: Clean $(WAVES_DATA_DIR) with a few exceptions
+  actions:
+    doit:
+      - Glober(r"""$(WAVES_DATA_DIR)/*""",RmFileOrDir,"path", excludes=["Instrument Data*","IR1Impulses*","Presets*","Setup Libraries*","Waves Gems*"])
+
+CLEAN_WAVES_PREFERENCES_DIR:
+  name: Clean $(WAVES_PREFERENCES_DIR)
+  Mac:
+    actions:
+      doit:
+        - Glober(r"""$(WAVES_PREFERENCES_DIR)/Waves Plugins*""",RmSymlink,"path")
+        - Glober(r"""$(WAVES_PREFERENCES_DIR)/*Studio Modules*""",RmSymlink,"path")
+        - RmSymlink('''$(WAVES_PREFERENCES_DIR)/Waves EMotion LV1 Modules''')
+  actions:
+    doit:
+      - Glober(r"""$(WAVES_PREFERENCES_DIR)/*""",RmFileOrDir,"path", excludes=["wls.config*","FeatureFlags.yaml*","ForceUseGUIScanner*","Waves Central.json*"])
+
+
+CLEAN_WAVES_LOCAL_SERVER_DIR:
+  name: Clean $(USER_WAVES_DIR)\Waves Local Server and database
+  actions:
+    doit:
+      - RmFileOrDir(r"""$(USER_WAVES_DIR)/Waves Local Server""")
+
+CLEAN_WAVES_LOCAL_USER_WAVES_DIR:
+  name: Clean windows local data of waves
+  Win:
+    actions:
+      doit:
+        - Glober(r"$(WAVES_LOCAL_USER_WAVES_DIR)\*",RmFileOrDir,"path",excludes=["Logs*","Waves Plugin Server*"])
+        - Glober(r"$(WAVES_LOCAL_USER_WAVES_DIR)\Waves Plugin Server\*",RmFileOrDir,"path",excludes=["cosmos*.sqlit*","sample_analysis*"])
+
+CLEAN_USER_WAVES_DIR:
+  name: Clean user Waves Audio directory
+  Mac:
+    actions:
+      doit:
+        - Glober(r"$(USER_WAVES_DIR)/*",RmFileOrDir,"path",excludes=["Waves Central*","Waves Plugin Server*"])
+        - Glober(r"$(USER_WAVES_DIR)/Waves Central/*",RmFileOrDir,"path",excludes=["Logs*"])
+        - Glober(r"$(USER_WAVES_DIR)/Waves Plugin Server/*",RmFileOrDir,"path",excludes=["cosmos*.sqlit*","sample_analysis*"])
+  Win:
+    actions:
+      doit:
+        - Glober(r"$(USER_WAVES_DIR)/*",RmFileOrDir,"path",excludes=["Preferences*","DumpFiles*","Waves Central*"])
+
+### waves shell locations - remove only waveShell files
+CLEAN_WAVES_WPAPI_DIR:
+  name: Clean $(WAVES_WPAPI_DIR)
+  actions:
+    doit:
+      - Glober(r"""$(WAVES_WPAPI_DIR)/WaveShell*""",RmFileOrDir,"path")
+
+CLEAN_WAVESHELL_AAX_DIR:
+  name: Clean $(WAVESHELL_AAX_DIR)
+  actions:
+    doit:
+      - Glober(r"""$(WAVESHELL_AAX_DIR)/WaveShell*""",RmFileOrDir,"path")
+
+CLEAN_MACOS_WAVESHELL_AU_DIR:
+  name: Clean $(MACOS_WAVESHELL_AU_DIR)
+  Mac:
+    actions:
+      doit:
+        - Glober(r"""$(MACOS_WAVESHELL_AU_DIR)/WaveShell*""",RmFileOrDir,"path")
+
+CLEAN_WAVESHELL_VST_DIR:
+  name: Clean vst dir
+  Mac:
+    actions:
+      doit:
+        - Glober(r"""$(MACOS_WAVESHELL_VST_DIR)/WaveShell*""",RmFileOrDir,"path")
+        - RmFileOrDir(r"$(MACOS_WAVESHELL_VST_DIR)/Waves StudioRack for OBS.vst")
+  Win:
+    actions:
+      doit:
+        - Glober(r"""$(WIN_WAVESHELL_VST_X86_DIR)/WaveShell*""",RmFileOrDir,"path")
+        - Glober(r"""$(WIN_WAVESHELL_VST_X64_DIR)/WaveShell*""",RmFileOrDir,"path")
+        - RmFileOrDir(r"$(WIN_WAVESHELL_VST_X86_DIR)/Waves StudioRack for OBS.dll")
+        - RmFileOrDir(r"$(WIN_WAVESHELL_VST_X64_DIR)/Waves StudioRack for OBS.dll")
+
+
+CLEAN_WAVESHELL_VST3_DIR:
+  name: Clean vst3 dir
+  Mac:
+    actions:
+      doit:
+        - Glober(r"""$(MACOS_WAVESHELL_VST3_DIR)/WaveShell*""",RmFileOrDir,"path")
+  Win:
+    actions:
+      doit:
+        - Glober(r"""$(WIN_WAVESHELL_VST3_X86_DIR)/WaveShell*""",RmFileOrDir,"path")
+        - Glober(r"""$(WIN_WAVESHELL_VST3_X64_DIR)/WaveShell*""",RmFileOrDir,"path")
+
+CLEAN_WIN_WAVESHELL_DAE_DIR:
+  name: clean DAE folders
+  Win:
+    actions:
+      doit:
+        - Glober(r"""$(WIN_WAVESHELL_DAE_X86_DIR)/WaveShell*""",RmFileOrDir,"path")
+        - Glober(r"""$(WIN_WAVESHELL_DAE_X64_DIR)/WaveShell*""",RmFileOrDir,"path")
+
+CLEAN_NATIVE_INSTRUMENTS_DIR:
+  name: Clean $(NATIVE_INSTRUMENTS_DIR)
+  actions:
+    doit:
+      - Glober(r"""$(NATIVE_INSTRUMENTS_DIR)/Waves-*.xml""",RmFileOrDir,"path")
+
+
+CLEAN_WAVES_ILLUGEN_DIR:
+  name: Clean $(WAVES_ILLUGEN_DIR)
+  actions:
+    doit:
+      - RmFileOrDir(r"""$(WAVES_ILLUGEN_DIR)""")
+
+CLEAN_WAVES_SOUNDGRID_DIR:
+  name: Clean $(WAVES_SOUNDGRID_DIR)
+  Mac:
+    actions:
+      doit:
+        - If(IsFile(r"""$(SOUNDGRID_UNINSTALLER_FILE)"""), if_true=ShellCommand(r'''"$(SOUNDGRID_UNINSTALLER_FILE)"''',message="Uninstalling SoundGrid Driver", ignore_all_errors=True))
+        - RmFileOrDir(r"""$(WAVES_SOUNDGRID_DIR)""")
+  Win:
+    actions:
+      doit:
+        - ReadRegistryValue('HKEY_LOCAL_MACHINE', r'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Waves SoundGrid Drivers_is1', 'UninstallString', reg_num_bits=64, ignore_if_not_exist=True, reply_environ_var="SGDRIVERUNINSTALLER")
+        - ShellCommand(r'$(SGDRIVERUNINSTALLER) /VERYSILENT /NORESTART /SUPPRESSMSGBOXES', message="Uninstalling SoundGrid Driver", ignore_all_errors=True)
+        - RmFileOrDir(r"""$(WAVES_SOUNDGRID_DIR)""")
+
+CLEAN_WAVES_NDI_DIR:
+  name: Clean $(WAVES_NDI_DIR)
+  Mac:
+    actions:
+      doit:
+        - RmFileOrDir(r"$(WAVES_NDI_DIR)")
+  Win:
+    actions:
+      doit:
+        - ReadRegistryValue('HKEY_LOCAL_MACHINE', r'SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\{D80482FD-84BE-4AE2-9737-628848291E90}_is1', 'UninstallString', reg_num_bits=64, ignore_if_not_exist=True, reply_environ_var="NDIDRIVERUNINSTALLER")
+        - ShellCommand(r'$(NDIDRIVERUNINSTALLER) /VERYSILENT /NORESTART /SUPPRESSMSGBOXES', message="Uninstalling NDI Driver", ignore_all_errors=True)
+        - RmFileOrDir(r"$(WAVES_NDI_DIR)")
+
+CLEAN_NI_PLIST_FILES:
+  name: Clean /Library/Preferences/com.native-instruments.Waves
+  Mac:
+    actions:
+      doit:
+        - Glober(r"""/Library/Preferences/com.native-instruments.Waves-*""",RmFileOrDir,"path",ignore_all_errors=True)
+        - Glober(r"""/tmp/com.native-instruments.Waves-*""",RmFileOrDir,"path",ignore_all_errors=True)
+  Win:
+    actions:
+      doit:
+        - ShellCommand(r"""$(WAVES_CENTRAL_EXTERNAL_DATA)\searchRegKeys.bat""",ignore_all_errors=True)
+
+CLEAN_WIN_STARTUP_DIR:
+  name: clean waves shortcut on startup dir
+  Win:
+    actions:
+      doit:
+        - Glober(r"""$(WIN_STARTUP_DIR)\Waves*""",RmFileOrDir,"path",ignore_all_errors=True)
+        - Glober(r"""$(WIN_STARTUP_DIR)\eMotion*""",RmFileOrDir,"path")
+        - RmFile(r"""$(WIN_STARTUP_DIR)\Cloud MX Audio Mixer.lnk""")
+
+CLEAN_WIN_DESKTOP_DIR:
+  name: clean waves shortcuts on Windows desktop
+  Win:
+    actions:
+      doit:
+        - Glober(r"""$(__USER_DESKTOP_DIR__)\eMotion*""",RmFileOrDir,"path")
+        - Glober(r"""$(__USER_DESKTOP_DIR__)\COSMOS*""",RmFileOrDir,"path")
+        - Glober(r"""$(__USER_DESKTOP_DIR__)\SoundGrid*""",RmFileOrDir,"path")
+        - Glober(r"""$(__USER_DESKTOP_DIR__)\SuperRack*""",RmFileOrDir,"path")
+        - RmFile(r"""$(__USER_DESKTOP_DIR__)\Cloud MX Audio Mixer.lnk""")
+
+CLEAN_LAUNCH_AGENTS_DIR:
+  name: clean waves plist files in /Library/LaunchAgents directory
+  Mac:
+    actions:
+      doit:
+        - Glober(r"""/Library/LaunchAgents/com.waves.*.agent.plist""",RmFileOrDir,"path")
+
+CLEAN_COSMOS_FILES:
+  name: clean COSMOS related files
+  Mac:
+    actions:
+      doit:
+        - RmFile(r"""$(HOME)/Library/Application Support/COSMOS""")
+        - RmFile(r"""$(HOME)/Library/Preferences/com.waves.COSMOS.plist""")
+
+CLEAN_USER_LOGS_FOLDER:
+  name: Clean $(USER_LOGS_FOLDER)
+  Mac:
+    actions:
+      doit:
+        - RmFileOrDir(r"$(USER_LOGS_FOLDER)")
+
+CLEAN_WAVES_SESSION_FILES:
+  name: Clean session files originated from $(WAVES_SHARED_FOLDER)
+  actions:
+    doit:
+      - Glober(r"""$(WAVES_SHARED_FOLDER)/eMotion/Sessions/CurrentLV1.dat*""",RmFileOrDir,"path",ignore_all_errors=True)
+      - Glober(r"""$(WAVES_SHARED_FOLDER)/eMotion LV1 Native/Sessions/CurrentLV1Native.dat*""",RmFileOrDir,"path",ignore_all_errors=True)
+      - Glober(r"""$(WAVES_SHARED_FOLDER)/SuperRack SoundGrid/Sessions/CurrentSPRK.dat*""",RmFileOrDir,"path",ignore_all_errors=True)
+      - Glober(r"""$(WAVES_SHARED_FOLDER)/SuperRack/Sessions/CurrentSPRKN.dat*""",RmFileOrDir,"path",ignore_all_errors=True)
+      - Glober(r"""$(WAVES_SHARED_FOLDER)/SoundGrid Studio/Sessions/CurrentSGStudio.dat*""",RmFileOrDir,"path",ignore_all_errors=True)
+      - Glober(r"""$(WAVES_SHARED_FOLDER)/SoundGrid Inventory/Sessions/CurrentSoundGridForVenue.dat*""",RmFileOrDir,"path",ignore_all_errors=True)
+  Mac:
+    actions:
+      doit:
+        - Glober(r"""$(WAVES_SHARED_FOLDER)/*""",RmSymlink,"path",ignore_all_errors=True)
+
+CLEAN_SOUNDGRID_RELATED_FILES:
+  name: Clean SoundGrid-related .plist files
+  Mac:
+    actions:
+      doit:
+        - Glober(r"""/Library/LaunchDaemons/com.waves.daemon.SoundGrid*""",RmFileOrDir,"path",ignore_all_errors=True)
+        - Glober(r"""/Library/LaunchAgents/com.waves.daemon.SoundGrid*""",RmFileOrDir,"path",ignore_all_errors=True)
+        - RmFileOrDir(r"$(HOME)/Library/LaunchAgents/com.WavesAudio.SoundGridStudioSilent.plist")
+
+CLEAN_PRO_TOOLS_CACHES:
+  name: Clean Pro Tools caches
+  Mac:
+    actions:
+      doit:
+        - Glober(r"""/Users/Shared/Pro Tools/AAXPlugInCache/WaveShell*""", RmFileOrDir, "path")
+        - Glober(r"""$(HOME_DIR)/Library/Preferences/Avid/Pro Tools/InstalledAAXPlugIns/WaveShell*""", RmFileOrDir, "path")
+  Win:
+    actions:
+      doit:
+        - Glober(r"""C:\Users\Public\Pro Tools\AAXPlugInCache/WaveShell*""", RmFileOrDir, "path")
+        - Glober(r"""$(APPDATA)\Avid\Pro Tools\InstalledAAXPlugIns/WaveShell*""", RmFileOrDir, "path")

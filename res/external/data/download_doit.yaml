@@ -1,0 +1,13 @@
+--- !define
+
+MAIN_DOIT_ITEMS:
+
+  - DOWNLOAD_FILES
+
+--- !index
+
+DOWNLOAD_FILES:
+  name: Download Files
+  actions:
+    doit:
+      - If(IsConfigVarEq("SHOULD_IGNORE_CHECKSUM","yes","yes"),if_true=DownloadFileAndCheckChecksum(url=r'''$(BASE_LINKS_URL)/$(DOWNLOAD_URL)''',path=r'''$(DOWNLOAD_PATH)''', checksum=r'''$(CHECKSUM)''',cookie=r'''$(COOKIE_JAR)''',ignore_all_errors=True),if_false=DownloadFileAndCheckChecksum(url=r'''$(BASE_LINKS_URL)/$(DOWNLOAD_URL)''',path=r'''$(DOWNLOAD_PATH)''', checksum=r'''$(CHECKSUM)''',cookie=r'''$(COOKIE_JAR)'''))

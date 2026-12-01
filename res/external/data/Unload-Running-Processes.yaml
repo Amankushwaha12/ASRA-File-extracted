@@ -1,0 +1,83 @@
+--- !define_Mac
+
+__environment__:
+  - HOME
+
+WAVES_DIR: /Applications/Waves
+
+WAVES_PROGRAMDATA_DIR: '/Library/Application Support/Waves'
+WAVESLOCALCLIENT_PATH: $(WAVES_PROGRAMDATA_DIR)/WavesLocalServer/WavesLocalServer.bundle/Contents/MacOS/WavesLocalClient
+
+
+--- !define_Win
+__environment__:
+  - HOMEPATH
+  - CommonProgramW6432
+  - PUBLIC
+  - APPDATA
+  - LOCALAPPDATA
+  - CommonProgramFiles(x86)
+  - ProgramData
+  - ProgramFiles(x86)
+  - ProgramW6432
+
+#Indirects dirs:
+WAVES_DIR: $(ProgramFiles(x86))\Waves
+
+WAVES_PROGRAMDATA_DIR: $(ProgramData)\Waves Audio
+WAVESLOCALCLIENT_PATH: $(WAVES_PROGRAMDATA_DIR)\WavesLocalServer\WavesLocalServer.bundle\Contents\Win64\WavesLocalClient.exe
+WAVESLOCALCLIENT_OLD_PATH: $(WAVES_PROGRAMDATA_DIR)\Waves Local Server\WavesLocalServer.bundle\Contents\Win64\WavesLocalClient.exe
+
+--- !define
+
+MAIN_DOIT_ITEMS:
+  - STOP_WAVES_PLUGINS_SERVER
+  - STOP_WAVES_LOCAL_SERVER
+
+
+--- !index
+
+STOP_WAVES_PLUGINS_SERVER:
+  name: Shutting down WavesPluginaServer(s)
+  Mac:
+    actions:
+      doit:
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)/WavesPluginServer/WavesPluginServerV13.1.bundle/Contents/MacOS/WavesPluginClient" wps.shutdown''', message="Stop WavesPluginServer V13.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)/WavesPluginServer/WavesPluginServerV14.1.bundle/Contents/MacOS/WavesPluginClient" wps.shutdown''', message="Stop WavesPluginServer V14.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)/WavesPluginServer/WavesPluginServerV14.2.bundle/Contents/MacOS/WavesPluginClient" wps.shutdown''', message="Stop WavesPluginServer V14.2", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)/WavesPluginServer/WavesPluginServerV15.1.bundle/Contents/MacOS/WavesPluginClient" wps.shutdown''', message="Stop WavesPluginServer V15.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)/WavesPluginServer/WavesPluginServerV15.2.bundle/Contents/MacOS/WavesPluginClient" wps.shutdown''', message="Stop WavesPluginServer V15.2", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)/WavesPluginServer/WavesPluginServerV16.1.bundle/Contents/MacOS/WavesPluginClient" wps.shutdown''', message="Stop WavesPluginServer V16.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)/WavesPluginServer/WavesPluginServerV16.2.bundle/Contents/MacOS/WavesPluginClient" wps.shutdown''', message="Stop WavesPluginServer V16.2", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)/WavesPluginServer/WavesPluginServerV17.1.bundle/Contents/MacOS/WavesPluginClient" wps.shutdown''', message="Stop WavesPluginServer V17.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)/WavesPluginServer/WavesPluginServerV17.2.bundle/Contents/MacOS/WavesPluginClient" wps.shutdown''', message="Stop WavesPluginServer V17.2", ignore_all_errors=True)
+
+  Win:
+    actions:
+      doit:
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)\WavesPluginServer\WavesPluginServerV13.1.bundle\Contents\Win64\WavesPluginClient.exe" wps.shutdown''', message="Stop WavesPluginServer V13.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)\WavesPluginServer\WavesPluginServerV14.1.bundle\Contents\Win64\WavesPluginClient.exe" wps.shutdown''', message="Stop WavesPluginServer V14.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)\WavesPluginServer\WavesPluginServerV14.2.bundle\Contents\Win64\WavesPluginClient.exe" wps.shutdown''', message="Stop WavesPluginServer V14.2", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)\WavesPluginServer\WavesPluginServerV15.1.bundle\Contents\Win64\WavesPluginClient.exe" wps.shutdown''', message="Stop WavesPluginServer V15.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)\WavesPluginServer\WavesPluginServerV15.2.bundle\Contents\Win64\WavesPluginClient.exe" wps.shutdown''', message="Stop WavesPluginServer V15.2", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)\WavesPluginServer\WavesPluginServerV16.1.bundle\Contents\Win64\WavesPluginClient.exe" wps.shutdown''', message="Stop WavesPluginServer V16.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)\WavesPluginServer\WavesPluginServerV16.2.bundle\Contents\Win64\WavesPluginClient.exe" wps.shutdown''', message="Stop WavesPluginServer V16.2", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)\WavesPluginServer\WavesPluginServerV17.1.bundle\Contents\Win64\WavesPluginClient.exe" wps.shutdown''', message="Stop WavesPluginServer V17.1", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVES_PROGRAMDATA_DIR)\WavesPluginServer\WavesPluginServerV17.2.bundle\Contents\Win64\WavesPluginClient.exe" wps.shutdown''', message="Stop WavesPluginServer V17.2", ignore_all_errors=True)
+
+
+STOP_WAVES_LOCAL_SERVER:
+  name: Shutting down WavesPluginaServer(s)
+  Mac:
+    actions:
+      doit:
+        - ShellCommand(r'''"$(WAVESLOCALCLIENT_PATH)" wls.shutdown''',suspend=5, message="Stop Waves Local Client", ignore_all_errors=True)
+
+  Win:
+    actions:
+      doit:
+        - ShellCommand(r'''"$(WAVESLOCALCLIENT_OLD_PATH)" wpivot.shutdown''',suspend=5, message="Stop Waves Local Client", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVESLOCALCLIENT_PATH)" wls.shutdown''',suspend=5, message="Stop Waves Local Client", ignore_all_errors=True)
+
+
+

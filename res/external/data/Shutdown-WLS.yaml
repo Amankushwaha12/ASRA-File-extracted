@@ -1,0 +1,37 @@
+--- !define_Mac
+
+__environment__:
+  - HOME
+
+WAVES_PROGRAMDATA_DIR: '/Library/Application Support/Waves'
+WAVESLOCALCLIENT_PATH: $(WAVES_PROGRAMDATA_DIR)/WavesLocalServer/WavesLocalServer.bundle/Contents/MacOS/WavesLocalClient
+
+
+--- !define_Win
+__environment__:
+  - ProgramData
+
+WAVES_PROGRAMDATA_DIR: $(ProgramData)\Waves Audio
+WAVESLOCALCLIENT_PATH: $(WAVES_PROGRAMDATA_DIR)\WavesLocalServer\WavesLocalServer.bundle\Contents\Win64\WavesLocalClient.exe
+WAVESLOCALCLIENT_OLD_PATH: $(WAVES_PROGRAMDATA_DIR)\Waves Local Server\WavesLocalServer.bundle\Contents\Win64\WavesLocalClient.exe
+
+--- !define
+
+MAIN_DOIT_ITEMS:
+  - STOP_WAVES_LOCAL_SERVER
+
+
+--- !index
+
+STOP_WAVES_LOCAL_SERVER:
+  name: Shutting down Waves Local Server
+  Mac:
+    actions:
+      doit:
+        - ShellCommand(r'''"$(WAVESLOCALCLIENT_PATH)" wpivot.shutdown''', suspend=5, message="Stop Waves Local Server", ignore_all_errors=True)
+
+  Win:
+    actions:
+      doit:
+        - ShellCommand(r'''"$(WAVESLOCALCLIENT_OLD_PATH)" wpivot.shutdown''', suspend=5, message="Stop Waves Local Server", ignore_all_errors=True)
+        - ShellCommand(r'''"$(WAVESLOCALCLIENT_PATH)" wpivot.shutdown''', suspend=5, message="Stop Waves Local Server", ignore_all_errors=True)

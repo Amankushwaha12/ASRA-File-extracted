@@ -1,0 +1,166 @@
+[
+  {
+    "version": 14,
+  "mac": {
+    "Cpu": {
+      "value": [
+        "i7",
+        "i9",
+        "Xeon-W",
+        "Apple M1",
+        "M1 Max",
+        "M1 Ultra"
+      ],
+      "type": "array"
+    },
+    "Memory": {
+      "value": [
+        8
+      ],
+      "type": "array"
+    },
+    "Os": {
+      "value": [
+        "10.15.7",
+        "11.6.5",
+        "12.4",
+        "13"
+      ],
+      "type": "array"
+    }
+  },
+  "win": {
+    "Cpu": {
+      "value": [
+        " Core i5",
+        "i7",
+        "i9",
+        "Xeon",
+        "AMD Quad Core"
+      ],
+      "type": "array"
+    },
+    "Memory": {
+      "value": [
+        8
+      ],
+      "type": "array"
+    },
+    "Os": {
+      "value": [
+        "Windows 10 64 bit",
+        "Windows 11"
+      ],
+      "type": "array"
+    } }
+  }
+  ,
+  {
+    "version": 13,
+    "mac": {
+      "Cpu": {
+        "value": [
+          "i7",
+          "i9",
+          "Xeon-W",
+          "Apple M1",
+          "M1 Max",
+          "M1 Ultra"
+        ],
+        "type": "array"
+      },
+      "Memory": {
+        "value": [
+          8
+        ],
+        "type": "array"
+      },
+      "Os": {
+        "value": [
+          "10.14.6",
+          "10.15.7",
+          "11.6.5",
+          "12.3"
+        ],
+        "type": "array"
+      }
+    },
+    "win": {
+      "Cpu": {
+        "value": [
+          " Core i5",
+          "i7",
+          "i9",
+          "Xeon",
+          "AMD Quad Core"
+        ],
+        "type": "array"
+      },
+      "Memory": {
+        "value": [
+          8
+        ],
+        "type": "array"
+      },
+      "Os": {
+        "value": [
+          "Windows 10 64 bit",
+          "Windows 11"
+        ],
+        "type": "array"
+      } }
+  },
+  {
+    "version": 12,
+    "mac": {
+      "Cpu": {
+        "value": [
+          "i5",
+          "i7",
+          "i9",
+          "Xeon-W"
+        ],
+        "type": "array"
+      },
+      "Memory": {
+        "value": [
+          8
+        ],
+        "type": "array"
+      },
+      "Os": {
+        "value": [
+          "10.13.6",
+          "10.14.6",
+          "10.15.7",
+          "11.5.2"
+        ],
+        "type": "array"
+      }
+    },
+    "win": {
+      "Cpu": {
+        "value": [
+          "Core i5",
+          "i7",
+          "i9",
+          "Xeon",
+          "AMD Quad Core"
+        ],
+        "type": "array"
+      },
+      "Memory": {
+        "value": [
+          8
+        ],
+        "type": "array"
+      },
+      "Os": {
+        "value": [
+          "Windows 10 64 bit",
+          "Windows 11"
+        ],
+        "type": "array"
+      } }
+  }
+]

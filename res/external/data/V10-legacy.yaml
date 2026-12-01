@@ -1,0 +1,24 @@
+--- !define
+
+REPO_NAME: V10
+
+COMPANY_NAME: "Waves Audio"
+
+__ifndef__(REPO_REV_EXT):
+    REPO_REV_EXT: ""
+
+--- !define_Win
+
+VENDOR_DIR_NAME: Waves Audio/Central
+__environment__:
+    - ProgramFiles
+    - ProgramFiles(x86)
+    - ProgramData
+    - PYTHONIOENCODING
+
+
+--- !define_Mac
+
+VENDOR_DIR_NAME: Waves/Central
+__environment__:
+    - PYTHONIOENCODING
