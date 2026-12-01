@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const rendererInitialization_1 = require("./services/initialization/behaviours/rendererInitialization");
+const utils_1 = require("./services/utils");
+require("./services/global/security");
+require("./services/global/touchFixer");
+process.on("uncaughtException", (0, utils_1.unhandledErrorLogger)("renderer"));
+process.on("unhandledRejection", (0, utils_1.unhandledRejectionLogger)("renderer"));
+let initProcess = new rendererInitialization_1.RendererInitialization();
+(async () => await initProcess.init())();

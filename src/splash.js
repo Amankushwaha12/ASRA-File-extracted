@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const splashInitialization_1 = require("./services/initialization/behaviours/splashInitialization");
+const utils_1 = require("./services/utils");
+require("./services/global/security");
+require("./services/global/touchFixer");
+let initialization = new splashInitialization_1.SplashInitialization();
+process.on("uncaughtException", (0, utils_1.unhandledErrorLogger)("splash"));
+process.on("unhandledRejection", (0, utils_1.unhandledRejectionLogger)("splash"));
+(async () => await initialization.init())();
+window.addEventListener("beforeunload", () => initialization?.terminate());
