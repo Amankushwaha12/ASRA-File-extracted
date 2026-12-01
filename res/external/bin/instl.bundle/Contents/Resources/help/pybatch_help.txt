@@ -1,0 +1,640 @@
+AnonymousAccum (pybatch):
+Constructor: AnonymousAccum(**kwargs)
+AnonymousAccum: a container for other PythonBatchCommands,
+AnonymousAccum is not meant to be written to python-batch file or executed - only the
+contained commands will be.
+---
+AppendFileToFile (pybatch):
+Constructor: AppendFileToFile(source_file, target_file)
+append the content of 'source_file' to 'target_file'
+---
+CUrl (pybatch):
+Constructor: CUrl(src, trg: os.PathLike, curl_path: os.PathLike, connect_time_out: int = 16, max_time: int = 180, retires: int = 2, retry_delay: int = 8)
+download a file using curl
+---
+Cd (pybatch):
+Constructor: Cd(path: os.PathLike)
+change current working directory to 'path'
+when called as a context manager ('with' statement), the previous working directory will be restored on __exit__()
+---
+CdStage (pybatch):
+Constructor: CdStage(stage_name: str, path: os.PathLike, *titles)
+change current working directory to 'path' and enter a new Stage
+when called as a context manager ('with' statement), the previous working directory will be restored on __exit__()
+---
+ChFlags (pybatch):
+Constructor: ChFlags(path, *flags)
+Change system flags (not permissions) on files or dirs.
+For changing permissions use chmod.
+Not implemented for linux
+---
+CheckDownloadFolderChecksum (pybatch):
+Constructor: CheckDownloadFolderChecksum(print_report=True, raise_on_bad_checksum=True, max_bad_files_to_redownload=None)
+check checksums in download folder, against expected checksums in info_map file
+---
+Chmod (pybatch):
+Constructor: Chmod(path, mode, ignore_if_not_exist=False)
+change mode read.write/execute permissions for a file or folder
+---
+ChmodAndChown (pybatch):
+Constructor: ChmodAndChown(path: os.PathLike, mode, user_id: Union[int, str, NoneType], group_id: Union[int, str, NoneType])
+change mode and owner for file or folder
+---
+Chown (pybatch):
+Constructor: Chown(path, user_id: Union[int, str, NoneType], group_id: Union[int, str, NoneType])
+change owner (either user, group or both) of file or folder
+if 'path' is a folder and recursive==True, ownership will be changed recursively
+---
+ConfigVarAssign (pybatch):
+Constructor: ConfigVarAssign(var_name, *var_values)
+creates a configVar assignment, e.g.
+config_vars["x"] = y
+---
+ConfigVarPrint (pybatch):
+Constructor: ConfigVarPrint(var_name)
+Prints the resolved value of a configVar to a file
+---
+CopyBundle (pybatch):
+Constructor: CopyBundle(source, destination, unwtar=False)
+Do all that is needed in order to copy a bundle:
+- unwtar files
+- copy not wtar files
+- set permissions and ownership
+Optionally avoid copying by comparing Info.xml or Info.plist
+---
+CopyDirContentsToDir (pybatch):
+Constructor: CopyDirContentsToDir(src, dst)
+copy the contents of a folder into another
+intermediate folders will be created as needed, see docs for MakeDir on how folders are created.  
+options:
+ignore_if_not_exist: if True will not raise exception if source does not exist; default: False
+symlinks_as_symlink: if True will create a symlink in the destination instead of copying what the symlink links to; default: True
+ignore_dangling_symlinks: if True a symlink pointing to non existing file or folder will not be copied and will not fail the whole copy; default: False
+delete_extraneous_files: when copying folders, and if destination already exists, files in the destination that are not in the source will be removed; default: False
+copy_owner; if True chown will be called on destination with source user and group (MacOS only) default: False
+dry_run: if True will report which files and folders will be copied and will not actually copy; default: False,
+copy_stat: if True file/folder stats will be copied from source to destination, using shutil.copystat; default: False
+ignore_patterns: files and folders matching these patterns will not be copied.
+hard_links: if True will attempt to create hard links to original files instead of making a copy; default: True
+no_hard_link_patterns: files and folders matching this patterns will not be hard-linked even if hard_links=True
+no_flags_patterns: if a file matching one of these patterns exists in the destination, it's flags (hidden, system, read-only) will be removed
+---
+CopyDirToDir (pybatch):
+Constructor: CopyDirToDir(src, dst)
+copy a folder into another
+intermediate folders will be created as needed, see docs for MakeDir on how folders are created.  
+options:
+ignore_if_not_exist: if True will not raise exception if source does not exist; default: False
+symlinks_as_symlink: if True will create a symlink in the destination instead of copying what the symlink links to; default: True
+ignore_dangling_symlinks: if True a symlink pointing to non existing file or folder will not be copied and will not fail the whole copy; default: False
+delete_extraneous_files: when copying folders, and if destination already exists, files in the destination that are not in the source will be removed; default: False
+copy_owner; if True chown will be called on destination with source user and group (MacOS only) default: False
+dry_run: if True will report which files and folders will be copied and will not actually copy; default: False,
+copy_stat: if True file/folder stats will be copied from source to destination, using shutil.copystat; default: False
+ignore_patterns: files and folders matching these patterns will not be copied.
+hard_links: if True will attempt to create hard links to original files instead of making a copy; default: True
+no_hard_link_patterns: files and folders matching this patterns will not be hard-linked even if hard_links=True
+no_flags_patterns: if a file matching one of these patterns exists in the destination, it's flags (hidden, system, read-only) will be removed
+---
+CopyFileToDir (pybatch):
+Constructor: CopyFileToDir(src, dst)
+copy a file into a folder
+intermediate folders will be created as needed, see docs for MakeDir on how folders are created.  
+options:
+ignore_if_not_exist: if True will not raise exception if source does not exist; default: False
+symlinks_as_symlink: if True will create a symlink in the destination instead of copying what the symlink links to; default: True
+ignore_dangling_symlinks: if True a symlink pointing to non existing file or folder will not be copied and will not fail the whole copy; default: False
+delete_extraneous_files: when copying folders, and if destination already exists, files in the destination that are not in the source will be removed; default: False
+copy_owner; if True chown will be called on destination with source user and group (MacOS only) default: False
+dry_run: if True will report which files and folders will be copied and will not actually copy; default: False,
+copy_stat: if True file/folder stats will be copied from source to destination, using shutil.copystat; default: False
+ignore_patterns: files and folders matching these patterns will not be copied.
+hard_links: if True will attempt to create hard links to original files instead of making a copy; default: True
+no_hard_link_patterns: files and folders matching this patterns will not be hard-linked even if hard_links=True
+no_flags_patterns: if a file matching one of these patterns exists in the destination, it's flags (hidden, system, read-only) will be removed
+---
+CopyFileToFile (pybatch):
+Constructor: CopyFileToFile(src, dst)
+copy a file src to dst, dst is a full path to the destination file
+intermediate folders will be created as needed, see docs for MakeDir on how folders are created.  
+options:
+ignore_if_not_exist: if True will not raise exception if source does not exist; default: False
+symlinks_as_symlink: if True will create a symlink in the destination instead of copying what the symlink links to; default: True
+ignore_dangling_symlinks: if True a symlink pointing to non existing file or folder will not be copied and will not fail the whole copy; default: False
+delete_extraneous_files: when copying folders, and if destination already exists, files in the destination that are not in the source will be removed; default: False
+copy_owner; if True chown will be called on destination with source user and group (MacOS only) default: False
+dry_run: if True will report which files and folders will be copied and will not actually copy; default: False,
+copy_stat: if True file/folder stats will be copied from source to destination, using shutil.copystat; default: False
+ignore_patterns: files and folders matching these patterns will not be copied.
+hard_links: if True will attempt to create hard links to original files instead of making a copy; default: True
+no_hard_link_patterns: files and folders matching this patterns will not be hard-linked even if hard_links=True
+no_flags_patterns: if a file matching one of these patterns exists in the destination, it's flags (hidden, system, read-only) will be removed
+---
+CopySpecificRepoRev (pybatch):
+Constructor: CopySpecificRepoRev(checkout_folder, repo_rev_folder, repo_rev)
+Copy files marked are "required" to the repo-rev folder
+Admin pybatch class, used in deployment, not during installation
+---
+CreateRegistryKey (pybatch):
+Constructor: CreateRegistryKey(top_key: str, sub_key: str, value_data=None)
+create a key in registry (windows only)
+---
+CreateRegistryValues (pybatch):
+Constructor: CreateRegistryValues(top_key: str, sub_key: str, value_dict: Dict[str, str])
+creating registry values (and sub_key if needed) based on a supplied dictionary.
+If a value already exists it will overwritten
+---
+CreateRepoRevFile (pybatch):
+Constructor: CreateRepoRevFile(**kwargs)
+create a repo-rev file inside the instl folder
+Admin pybatch class, used in deployment, not during installation
+---
+CreateSyncFolders (pybatch):
+Constructor: CreateSyncFolders(**kwargs)
+create the download folder hierarchy
+---
+DeleteRegistryKey (pybatch):
+Constructor: DeleteRegistryKey(top_key, sub_key)
+delete a key from registry (windows only)
+---
+DeleteRegistryValues (pybatch):
+Constructor: DeleteRegistryValues(top_key, sub_key, *values: str)
+delete specific values from registry (windows only)
+---
+Echo (pybatch):
+Constructor: Echo(message)
+issue a message without increasing progress count
+!! message is printed in the prepare stage NOT when running the created python !!
+To issue message during run stage use Print
+---
+EnvironVarAssign (pybatch):
+Constructor: EnvironVarAssign(var_name, var_value)
+assigns an environment variable
+---
+exec (fixed):
+no help for this command
+
+---
+ExternalPythonExec (pybatch):
+Constructor: ExternalPythonExec(*subprocess_args)
+A class that enables running python processes under the native python installed on the machine
+---
+FailIfFileNotFound (pybatch):
+Constructor: FailIfFileNotFound(file_to_find)
+raise FileNotFoundError exception if a file is missing
+---
+FileSizes (pybatch):
+Constructor: FileSizes(folder_to_scan, out_file)
+create a list of files in a folder and their sizes
+file paths are listed relative to the top folder
+format is csv: partial-path-to-file, size-of-file
+files and folders are filtered according to
+useful for admin commands
+---
+ForInConfigVar (pybatch):
+Constructor: ForInConfigVar(list_var_name, target_var_name, call_str, resolve_indicator='@')
+Calls a pybatch command, given in param call_str in a loop
+List to loop on is taken from configVar given in param list_var_name
+For each iteration the value is assigned to a new configVar given in param target_var_name
+To avoid resolving target_var_name during preparation a different (not $) resolve indicator
+can be used, the default is to use @ but this can be changed by passing optional param resolve_indicator
+---
+FullACLForEveryone (pybatch):
+Constructor: FullACLForEveryone(path: os.PathLike)
+Give group 'Everyone' all possible permissions
+---
+Glober (pybatch):
+Constructor: Glober(glob_pattern, class_to_run, target_param_name, *argv_for_glob_handler_for_glob_handler)
+run a given class on a list of file created from a glob pattern
+for example to delete all file is a folder ending with .h:
+with Glober(glob_pattern="/A/b/*.h", class_to_run=RmFile, target_param_name="path") as glober:
+glober()
+---
+If (pybatch):
+Constructor: If(condition, if_true=None, if_false=None)
+preform an action based on a condition
+if 'condition' is True 'if_true' will be preformed
+if 'condition' is False 'if_false' will be preformed
+either if_true or if_false can be omitted
+---
+IndexYamlReader (pybatch):
+Constructor: IndexYamlReader(index_yaml_path, resolve_inheritance=True)
+Reads and resolves index.yaml
+Admin pybatch class, used in deployment, not during installation
+---
+InfoMapFullWriter (pybatch):
+Constructor: InfoMapFullWriter(out_file, in_format='text')
+write all info map table lines to a single file
+Admin pybatch class, used in deployment, not during installation
+---
+InfoMapSplitWriter (pybatch):
+Constructor: InfoMapSplitWriter(work_folder, in_format='text')
+write all info map table to files according to info_map: field in index.yaml
+Admin pybatch class, used in deployment, not during installation
+---
+IsConfigVarDefined (pybatch):
+Constructor: IsConfigVarDefined(var_name)
+return True if a configVar is defined regardless of it's value or lack thereof.
+---
+IsConfigVarEq (pybatch):
+Constructor: IsConfigVarEq(var_name, expected_value, default_value=None)
+return True if value of a configVar equals the expected value, False otherwise.
+if configVar is not defined expected_value is compared to default_value,
+unless default_value is None in which case False is returned
+---
+IsConfigVarNotEq (pybatch):
+Constructor: IsConfigVarNotEq(var_name, expected_value, default_value=None)
+return False if value of a configVar equals the expected value, True otherwise.
+if configVar is not defined expected_value is compared to default_value,
+unless default_value is None in which case True is returned
+---
+IsDir (pybatch):
+Constructor: IsDir(file_path)
+return True if 'file_path' is a folder
+can be used as 'condition' for If
+---
+IsEnvironVarEq (pybatch):
+Constructor: IsEnvironVarEq(var_name, expected_value, default_value=None)
+return True if value of an environment variable equals the expected value, False otherwise.
+if environment variable is not defined expected_value is compared to default_value,
+unless default_value is None in which case False is returned
+---
+IsEnvironVarNotEq (pybatch):
+Constructor: IsEnvironVarNotEq(var_name, expected_value, default_value=None)
+return False if value of an environment variable equals the expected value, True otherwise.
+if environment variable is not defined expected_value is compared to default_value,
+unless default_value is None in which case True is returned
+---
+IsEq (pybatch):
+Constructor: IsEq(left_thing, right_thing)
+return True if left_thing equals right_thing
+can be used as 'condition' for If
+---
+IsFile (pybatch):
+Constructor: IsFile(file_path)
+return True if 'file_path' is a file
+can be used as 'condition' for If
+---
+IsNotEq (pybatch):
+Constructor: IsNotEq(left_thing, right_thing)
+return True if left_thing is not equals to right_thing
+can be used as 'condition' for If
+---
+IsSymlink (pybatch):
+Constructor: IsSymlink(file_path)
+return True if 'file_path' is a symbolic link
+can be used as 'condition' for If
+---
+Ls (pybatch):
+Constructor: Ls(folder_to_list, out_file=None, ls_format='*', out_file_append=False)
+create a listing for one or more folders, similar to unix ls command
+---
+MakeDir (pybatch):
+Constructor: MakeDir(path_to_make)
+Create a folder. Parent folders are created as needed.
+options:
+remove_obstacles:
+when remove_obstacles==True if one of the paths is a file it will be removed, and permissions/owner adjusted
+when remove_obstacles==False if one of the paths is a file 'FileExistsError: [Errno 17] File exists' will raise
+it it always OK for a dir to already exists
+---
+MakeDirs (pybatch):
+Constructor: MakeDirs(*args)
+for compatibility with older index.yaml's that might have MakeDirs in them
+---
+MakeRandomDataFile (pybatch):
+Constructor: MakeRandomDataFile(file_path, file_size: int)
+MakeRandomDataFile is intended for use during tests - not for production
+Will create a file with random data of the requested size
+---
+MakeRandomDirs (pybatch):
+Constructor: MakeRandomDirs(num_levels: int, num_dirs_per_level: int, num_files_per_dir: int, file_size: int)
+MakeRandomDirs is intended for use during tests - not for production
+Will create in current working directory a hierarchy of folders and files with random names so we can test copying
+---
+MoveDirContentsToDir (pybatch):
+Constructor: MoveDirContentsToDir(src, dst)
+copy the contents of a folder into another and erase the sources
+intermediate folders will be created as needed, see docs for MakeDir on how folders are created.  
+options:
+ignore_if_not_exist: if True will not raise exception if source does not exist; default: False
+symlinks_as_symlink: if True will create a symlink in the destination instead of copying what the symlink links to; default: True
+ignore_dangling_symlinks: if True a symlink pointing to non existing file or folder will not be copied and will not fail the whole copy; default: False
+delete_extraneous_files: when copying folders, and if destination already exists, files in the destination that are not in the source will be removed; default: False
+copy_owner; if True chown will be called on destination with source user and group (MacOS only) default: False
+dry_run: if True will report which files and folders will be copied and will not actually copy; default: False,
+copy_stat: if True file/folder stats will be copied from source to destination, using shutil.copystat; default: False
+ignore_patterns: files and folders matching these patterns will not be copied.
+hard_links: if True will attempt to create hard links to original files instead of making a copy; default: True
+no_hard_link_patterns: files and folders matching this patterns will not be hard-linked even if hard_links=True
+no_flags_patterns: if a file matching one of these patterns exists in the destination, it's flags (hidden, system, read-only) will be removed
+---
+MoveDirToDir (pybatch):
+Constructor: MoveDirToDir(src, dst)
+copy a folder into another and erase the source
+intermediate folders will be created as needed, see docs for MakeDir on how folders are created.  
+options:
+ignore_if_not_exist: if True will not raise exception if source does not exist; default: False
+symlinks_as_symlink: if True will create a symlink in the destination instead of copying what the symlink links to; default: True
+ignore_dangling_symlinks: if True a symlink pointing to non existing file or folder will not be copied and will not fail the whole copy; default: False
+delete_extraneous_files: when copying folders, and if destination already exists, files in the destination that are not in the source will be removed; default: False
+copy_owner; if True chown will be called on destination with source user and group (MacOS only) default: False
+dry_run: if True will report which files and folders will be copied and will not actually copy; default: False,
+copy_stat: if True file/folder stats will be copied from source to destination, using shutil.copystat; default: False
+ignore_patterns: files and folders matching these patterns will not be copied.
+hard_links: if True will attempt to create hard links to original files instead of making a copy; default: True
+no_hard_link_patterns: files and folders matching this patterns will not be hard-linked even if hard_links=True
+no_flags_patterns: if a file matching one of these patterns exists in the destination, it's flags (hidden, system, read-only) will be removed
+---
+MoveFileToDir (pybatch):
+Constructor: MoveFileToDir(src, dst)
+copy a file into a folder and erase the source
+---
+MoveFileToFile (pybatch):
+Constructor: MoveFileToFile(src, dst)
+copy a file into another location and erase the source
+intermediate folders will be created as needed, see docs for MakeDir on how folders are created.  
+options:
+ignore_if_not_exist: if True will not raise exception if source does not exist; default: False
+symlinks_as_symlink: if True will create a symlink in the destination instead of copying what the symlink links to; default: True
+ignore_dangling_symlinks: if True a symlink pointing to non existing file or folder will not be copied and will not fail the whole copy; default: False
+delete_extraneous_files: when copying folders, and if destination already exists, files in the destination that are not in the source will be removed; default: False
+copy_owner; if True chown will be called on destination with source user and group (MacOS only) default: False
+dry_run: if True will report which files and folders will be copied and will not actually copy; default: False,
+copy_stat: if True file/folder stats will be copied from source to destination, using shutil.copystat; default: False
+ignore_patterns: files and folders matching these patterns will not be copied.
+hard_links: if True will attempt to create hard links to original files instead of making a copy; default: True
+no_hard_link_patterns: files and folders matching this patterns will not be hard-linked even if hard_links=True
+no_flags_patterns: if a file matching one of these patterns exists in the destination, it's flags (hidden, system, read-only) will be removed
+---
+ParallelRun (pybatch):
+Constructor: ParallelRun(config_file)
+run some shell commands in parallel
+---
+Print (pybatch):
+Constructor: Print(message)
+issue a message without increasing progress count
+!! message is printed when running the created python NOT in the prepare stage !!
+To issue message during prepare stage use Echo
+---
+Progress (pybatch):
+Constructor: Progress(message)
+issue a progress message, increasing progress count
+---
+PythonBatchCommandBase (pybatch):
+Constructor: PythonBatchCommandBase(**kwargs)
+PythonBatchCommandBase is the base class for all classes implementing batch commands.
+PythonBatchCommandBase implement context manager interface:
+__enter__: will print progress message (if needed)
+derived classes should not override __enter__ and should not do any actual work here but implement
+the work in __call__. If something must be done in __enter__ override enter_self and do it there.
+__exit__: will handle exceptions and print warning/error messages, or ignore errors if needed
+derived classes should not override __exit__. If something must be done in __exit__ override exit_self and do it there.
+Derived classes must implement some additional methods:
+repr_own_args: must be implemented correctly so the returned string can be passed to eval to recreate the object
+__init__: must record all parameters needed to implement __repr__ and must not do any actual work!
+__call__: here the real work is done (if any)
+members:
+self.doing - the most possible detailed description of what the object is doing. Derived classes should update this member
+during operations, e.g. if a folder is copied file by file, self.doing will be rewritten as each file is copied.
+self.doing is often very similar to what is returned by progress_msg_self, however progress_msg_self is description
+of what was *asked* to be done, while doing is meant to describe what was actually being done when an error occurred.
+non_representative__dict__keys - list of keys of self.__dict__ that should not be used when comparing or displaying self
+---
+PythonVarAssign (pybatch):
+Constructor: PythonVarAssign(var_name, *var_values)
+creates a python variable assignment, e.g.
+x = y
+---
+RaiseException (pybatch):
+Constructor: RaiseException(exception_type, exception_message)
+raise a specific exception
+---
+ReadConfigVarValueFromTextFile (pybatch):
+Constructor: ReadConfigVarValueFromTextFile(file_path_to_read, var_name)
+Read a file and assign the file's whole contents to a configVar
+---
+ReadRegistryValue (pybatch):
+Constructor: ReadRegistryValue(top_key: str, sub_key: str, value_name: str = None)
+read a value from registry (windows only)
+---
+Remark (pybatch):
+Constructor: Remark(remark_text)
+write a remark in python code produced during installation
+---
+RemoveEmptyFolders (pybatch):
+Constructor: RemoveEmptyFolders(folder_to_check: os.PathLike)
+remove all empty directories under and including 'folder_to_remove'
+- it's OK if the path does not exist.
+- 'files_to_ignore' is a list of file names will be ignored, i.e. if a folder contains only these files
+it will be considered empty and will be removed
+---
+RenameFile (pybatch):
+Constructor: RenameFile(src, dst)
+copy a file into another location and erase the source
+intermediate folders will be created as needed
+---
+ResHackerAddResource (pybatch):
+Constructor: ResHackerAddResource(reshacker_path: os.PathLike, trg: os.PathLike, resource_source_file, resource_type=None, resource_name=None)
+add a resource using ResHackerAddResource
+---
+ResHackerCompileResource (pybatch):
+Constructor: ResHackerCompileResource(reshacker_path: os.PathLike, rc_file_path: os.PathLike)
+add a resource using ResHackerAddResource
+---
+RmDir (pybatch):
+Constructor: RmDir(path: os.PathLike)
+remove a directory.
+- it's OK if the directory does not exist.
+- all files and directory under path will be removed recursively
+- exception will be raised if the path is not a folder
+---
+RmDirContents (pybatch):
+Constructor: RmDirContents(path_to_folder: os.PathLike, exclude: List = None)
+remove all items in a folder (unless item is excluded)
+but leave the folder itself
+---
+RmFile (pybatch):
+Constructor: RmFile(path: os.PathLike)
+remove a file
+- if path is symlink - the symlink's target will be removed
+- It's OK is the file does not exist
+- but exception will be raised if path is a folder
+---
+RmFileOrDir (pybatch):
+Constructor: RmFileOrDir(path: os.PathLike)
+remove a file or directory.
+- it's OK if the path does not exist.
+- all files and directory under path will be removed recursively
+---
+RmGlob (pybatch):
+Constructor: RmGlob(path_to_folder: os.PathLike, pattern: str = None)
+remove files matching a pattern
+- all files and folders matching the pattern will be removed
+- pattern matching is done with https://docs.python.org/3.6/library/pathlib.html#pathlib.Path.glob
+- allowing pattern to be None is temporary until new format is implemented in index
+---
+RmGlobs (pybatch):
+Constructor: RmGlobs(path_to_folder: os.PathLike, *patterns: List)
+remove files matching any pattern in the given list
+- all files and folders matching the patterns will be removed
+- pattern matching is done with https://docs.python.org/3.6/library/pathlib.html#pathlib.Path.glob
+- allowing pattern to be None is temporary until new format is implemented in index
+---
+RsyncClone (pybatch):
+Constructor: RsyncClone(src, dst, ignore_if_not_exist=False, symlinks_as_symlinks=True, ignore_patterns=[], no_hard_link_patterns=[], no_flags_patterns=[], hard_links=True, ignore_dangling_symlinks=False, delete_extraneous_files=False, copy_owner=False, verbose=0, dry_run=False, copy_stat=False)
+base class for copying file system objects
+tries to mimic rsync behaviour
+---
+RunInThread (pybatch):
+Constructor: RunInThread(what_to_run, thread_name=None, daemon=None)
+run another python-batch command in a thread
+---
+RunProcessBase (pybatch):
+Constructor: RunProcessBase(ignore_specific_exit_codes=())
+base class for classes pybatch commands that need to spawn a subprocess
+input, output, stderr can read/writen to files according to in_file, out_file, err_file
+Some subprocesses write to stderr but return exit code 0, in which case if stderr_means_err==True and something was written
+to stderr, RunProcessBase will raise with error code 123. If stderr_means_err==False the exit code from the
+subprocess will remain as it was returned from the subprocess. stderr handling will only occur if err_file==None.
+---
+SVNAdd (pybatch):
+Constructor: SVNAdd(file_to_add)
+calls svn add
+Admin pybatch class, used in deployment, not during installation
+---
+SVNCheckout (pybatch):
+Constructor: SVNCheckout(**kwargs)
+calls svn checkout
+Admin pybatch class, used in deployment, not during installation
+---
+SVNCleanup (pybatch):
+Constructor: SVNCleanup(**kwargs)
+calls svn cleanup
+Admin pybatch class, used in deployment, not during installation
+---
+SVNClient (pybatch):
+Constructor: SVNClient(command)
+base class for running svn commands
+---
+SVNDelProp (pybatch):
+Constructor: SVNDelProp(prop_name, file_path)
+calls svn propdel
+Admin pybatch class, used in deployment, not during installation
+---
+SVNInfo (pybatch):
+Constructor: SVNInfo(**kwargs)
+calls svn info
+Admin pybatch class, used in deployment, not during installation
+---
+SVNInfoReader (pybatch):
+Constructor: SVNInfoReader(file_to_read, format='text')
+read a file created by SVNPropList,SVNInfo, file-sizes
+possible formats: "info", "text", "props", "file-sizes"
+self.format = format
+Admin pybatch class, used in deployment, not during installation
+---
+SVNLastRepoRev (pybatch):
+Constructor: SVNLastRepoRev(**kwargs)
+get the last repository revision from a url to SVN repository
+the result is placed in a configVar
+:url_param: url to svn repository
+:reply_config_var: the name of the configVar where the last repository revision is placed
+Admin pybatch class, used in deployment, not during installation
+---
+SVNPropList (pybatch):
+Constructor: SVNPropList(with_values=False)
+calls svn proplist
+Admin pybatch class, used in deployment, not during installation
+---
+SVNRemove (pybatch):
+Constructor: SVNRemove(file_to_remove)
+calls svn rm
+Admin pybatch class, used in deployment, not during installation
+---
+SVNSetProp (pybatch):
+Constructor: SVNSetProp(prop_name, prop_value, file_path)
+calls svn propset
+Admin pybatch class, used in deployment, not during installation
+---
+ScriptCommand (pybatch):
+Constructor: ScriptCommand(shell_command, message=None, ignore_specific_exit_codes=())
+run a shell script (not a specific binary)
+---
+SetBaseRevision (pybatch):
+Constructor: SetBaseRevision(base_rev)
+Updates revisions in info_map database table svn_item_t.
+revisions that are smaller than base_rev are changed to base_rev
+Admin pybatch class, used in deployment, not during installation
+---
+SetExecPermissionsInSyncFolder (pybatch):
+Constructor: SetExecPermissionsInSyncFolder(**kwargs)
+set execute permissions for files that need such permission  in the download folder
+---
+ShellCommand (pybatch):
+Constructor: ShellCommand(shell_command, message=None, ignore_specific_exit_codes=())
+run a single command in a shell
+---
+ShellCommands (pybatch):
+Constructor: ShellCommands(shell_command_list, message)
+run some shells commands in a shell
+---
+ShortIndexYamlCreator (pybatch):
+Constructor: ShortIndexYamlCreator(short_index_yaml_path)
+Create short_index.yaml from index.yaml
+Admin pybatch class, used in deployment, not during installation
+---
+SplitFile (pybatch):
+Constructor: SplitFile(file_to_split, max_size=0, remove_original=True)
+Split a file to one or more parts, each part at most max_size bytes.
+The sizes of parts are attempted to be equal
+The parts are named with the same name the original with extensions, .aa. .ab, ...
+if remove_original is true the original file is removed
+if max_size is 0, the file is just renamed with extension .aa
+---
+Stage (pybatch):
+Constructor: Stage(stage_name, stage_extra=None)
+Stage: a container for other PythonBatchCommands, that has a name and is used as a context manager ("with").
+Stage itself preforms no action only the contained commands will be preformed
+---
+Subprocess (pybatch):
+Constructor: Subprocess(subprocess_exe, *subprocess_args, message=None, ignore_specific_exit_codes=())
+run a single command NOT in a shell, possibly with arguments
+---
+Touch (pybatch):
+Constructor: Touch(path: os.PathLike, only_if_already_exists=False)
+Create an empty file if it does not already exist or update modification time to now if file exist
+---
+UnZip (pybatch):
+Constructor: UnZip(source_zip, target_folder, no_artifacts=False)
+unzip .zip file (source_zip) to target_folder
+if source_zip is a folder, all .zip files will be unzipped
+if no_artifacts is true the zip files will be deleted
+---
+Unlock (pybatch):
+Constructor: Unlock(path)
+Remove the system's read-only flag (not permissions).
+For changing permissions use chmod.
+---
+Unwtar (pybatch):
+Constructor: Unwtar(what_to_unwtar: os.PathLike, where_to_unwtar=None, no_artifacts=False, copy_owner=True)
+uncompress a wtar archive
+---
+WinShortcut (pybatch):
+Constructor: WinShortcut(shortcut_path: os.PathLike, target_path: os.PathLike, run_as_admin=False, command_line_options=False)
+create a shortcut (windows only)
+---
+Wtar (pybatch):
+Constructor: Wtar(what_to_wtar: os.PathLike, where_to_put_wtar=None, split_threshold=0)
+create a new wtar archive for a file or folder
+---
+wzip (fixed):
+no help for this command
+
+---
+ZipFlat (pybatch):
+Constructor: ZipFlat(target_zip, files_to_zip)
+Create a new zip from a list files, do not compress
+files are added "flat" i.e. the original folder structure is not
+kept
+InvocationReporter Time: 00:00:00.084

@@ -1,0 +1,11 @@
+--- !define
+
+# default format for the ls command
+LS_FORMAT: '*'
+LS_FORMAT_FOR_WTAR: 'WSCpf'
+
+WTAR_IGNORE_FILES:
+    -  .svn
+    - .DS_Store
+
+PROGRESS_STACCATO_PERIOD: 128

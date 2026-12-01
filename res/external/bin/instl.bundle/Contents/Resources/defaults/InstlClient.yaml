@@ -1,0 +1,99 @@
+--- !define
+
+PARALLEL_SYNC: 50
+CURL_CONFIG_FILE_NAME: dl
+CURL_CONNECT_TIMEOUT: 64 # Maximum time in seconds that you allow curl's connection to take. This only limits the connection phase, so if curl connects within the given period it will continue - if not it will exit.
+CURL_MAX_TIME: 600       # Maximum time in seconds that you allow each transfer  to take. This is useful for preventing your batch jobs from hanging for hours due to slow networks or links going down.
+CURL_RETRIES: 12          # If a transient error is returned when curl tries to perform a transfer, it will retry this number of times before giving up. Setting the number to 0 makes curl do no retries (which is the default).
+CURL_RETRY_DELAY: 12     # Make curl sleep this amount of time before each retry when a transfer has failed with a transient error (it changes the default backoff time algorithm between retries).
+
+
+LOCAL_SYNC_DIR: $(USER_CACHE_DIR)/$(S3_BUCKET_NAME)
+LOCAL_REPO_SYNC_DIR: $(LOCAL_SYNC_DIR)/$(REPO_NAME)
+LOCAL_REPO_BOOKKEEPING_DIR: $(LOCAL_REPO_SYNC_DIR)/bookkeeping
+HAVE_INFO_MAP_FILE_NAME: have_info_map.txt
+HAVE_INFO_MAP_PATH: $(LOCAL_REPO_BOOKKEEPING_DIR)/$(HAVE_INFO_MAP_FILE_NAME)
+# copy might read NEW_HAVE_INFO_MAP_PATH copy.sh is created before sync.sh was ran
+# this will be indicated in the copy.yaml file
+HAVE_INFO_MAP_COPY_PATH: $(NEW_HAVE_INFO_MAP_PATH)
+NEW_HAVE_INFO_MAP_PATH: $(LOCAL_REPO_BOOKKEEPING_DIR)/new_$(HAVE_INFO_MAP_FILE_NAME)
+REQUIRED_INFO_MAP_PATH: $(LOCAL_REPO_BOOKKEEPING_DIR)/required_info_map.txt
+TO_SYNC_INFO_MAP_PATH: $(LOCAL_REPO_BOOKKEEPING_DIR)/to_sync_info_map.txt
+LOCAL_REPO_REV_BOOKKEEPING_DIR: $(LOCAL_REPO_BOOKKEEPING_DIR)/$(REPO_REV)
+LOCAL_COPY_OF_REMOTE_INFO_MAP_PATH: $(LOCAL_REPO_REV_BOOKKEEPING_DIR)/remote_info_map.txt
+
+# VENDOR_DIR_NAME should be overridden by the index.yaml file to reflect the specific vendor that created the install
+VENDOR_DIR_NAME: ACME
+SITE_BOOKKEEPING_DIR: $(__SITE_CONFIG_DIR__)
+SITE_VENDOR_BOOKKEEPING_DIR: $(SITE_BOOKKEEPING_DIR)/$(VENDOR_DIR_NAME)
+SITE_REPO_BOOKKEEPING_DIR: $(SITE_VENDOR_BOOKKEEPING_DIR)/$(REPO_NAME)
+SITE_HAVE_INFO_MAP_PATH: $(SITE_REPO_BOOKKEEPING_DIR)/$(HAVE_INFO_MAP_FILE_NAME)
+
+SITE_REQUIRE_FILE_NAME: require.yaml
+SITE_REQUIRE_FILE_PATH: $(SITE_REPO_BOOKKEEPING_DIR)/$(SITE_REQUIRE_FILE_NAME)
+NEW_SITE_REQUIRE_FILE_PATH: $(SITE_REPO_BOOKKEEPING_DIR)/new_$(SITE_REQUIRE_FILE_NAME)
+OLD_SITE_REQUIRE_FILE_PATH: $(SITE_REPO_BOOKKEEPING_DIR)/old_$(SITE_REQUIRE_FILE_NAME)
+
+# By default source folder are specified in the index without the OS prefix (Mac/Win)
+SOURCE_PREFIX: $(TARGET_OS)
+
+# during copy stage, if pathlib.Path.match returns true for one of these - file/dir will not be copied
+COPY_IGNORE_PATTERNS:
+    - "*.wtar.??"
+    - "*.wtar"
+    - "*.done"
+    - "._*"
+
+# during copy stage, if pathlib.Path.match returns true for one of these - file will not be hard-linked
+NO_HARD_LINK_PATTERNS:
+    - "*Info.xml"
+    - "*Info.plist"
+    - "desktop.ini"
+    - "*.ico"
+
+# during copy stage, if pathlib.Path.match returns true for one of these - destination file (if exist) flags such as hidden, system, read-only will be removed
+NO_FLAGS_PATTERNS:
+    - "desktop.ini"
+    - "*.ico"
+
+# during copy stage, if one of these files exists in both source and destination and has same checksum, the whole dir will not be copied
+AVOID_COPY_MARKERS:
+    - Info.xml
+    - Info.plist
+
+RSYNC_PERM_OPTIONS: a+rw,+X
+
+WTAR_RATIO: 1.3
+
+# usually copy is done from the sync folder, but using a separate variable
+# allows us to specify a different folder
+COPY_SOURCES_ROOT_DIR: $(LOCAL_REPO_SYNC_DIR)
+
+# if require.yaml exists REQUIRE_REPO_REV will be overridden
+REQUIRE_REPO_REV: 0
+
+# default version for iids that do not have explicitly version
+DEFAULT_IID_VERSION: 0.0.0
+
+OUTPUT_FORMAT: $(__OUTPUT_FORMAT__)
+
+# should index items under "previous_sources" be removed?
+REMOVE_PREVIOUS_SOURCES: yes
+
+# in case of an error, value of these configVars will appear in the error report
+CONFIG_VARS_FOR_ERROR_REPORT:
+    - REPO_REV
+    - REQUIRE_REPO_REV
+    - BASE_LINKS_URL
+    - S3_BUCKET_NAME
+    - REPO_NAME
+
+--- !define_Mac
+REMOVE_EMPTY_FOLDERS_IGNORE_FILES:
+    - .DS_Store
+    - "Icon.*"
+
+--- !define_Win
+REMOVE_EMPTY_FOLDERS_IGNORE_FILES:
+    - desktop.ini
+    - Folder.ico
