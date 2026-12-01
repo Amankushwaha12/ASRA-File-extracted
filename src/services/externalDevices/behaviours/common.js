@@ -1,0 +1,6 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.EXTERNAL_DEVICES_CHANGED = exports.DELAYED_USB_DETECTION_MS = exports.DELAYED_USB_DETECTION_SECONDS = void 0;
+exports.DELAYED_USB_DETECTION_SECONDS = 4;
+exports.DELAYED_USB_DETECTION_MS = exports.DELAYED_USB_DETECTION_SECONDS * 1000;
+exports.EXTERNAL_DEVICES_CHANGED = "EXTERNAL_DEVICES_CHANGED";
